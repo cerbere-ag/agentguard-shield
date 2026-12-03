@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { APP, DOCS, GITHUB } from "@/lib/constants";
+import { DOCS, GITHUB } from "@/lib/constants";
 import logo from "@/assets/cerbere-logo.jpeg";
 
 export function Topbar() {
@@ -22,7 +22,7 @@ export function Topbar() {
   return (
     <header className={island ? "topbar island" : "topbar"}>
       <div className="topbar-inner">
-        <a href="#" className="flex items-center gap-2.5 font-mono text-[17px] font-bold">
+        <a href="/" className="flex items-center gap-2.5 font-mono text-[17px] font-bold">
           <img
             src={logo}
             alt="Cerbere AG logo"
@@ -63,7 +63,7 @@ export function Topbar() {
           </a>
 
           <a
-            href={APP + "/login"}
+            href="/get-started"
             className="inline-flex items-center rounded-sm border border-line-black px-4 py-2.5 font-mono text-sm transition-colors hover:border-amber hover:text-amber"
           >
             Sign in
