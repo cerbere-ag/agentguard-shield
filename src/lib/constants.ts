@@ -3,7 +3,7 @@ export const GITHUB = "https://github.com/chrismsmr-celcom/cerbere-AG";
 export const DOCS = "/docs";
 
 export const MCP_INSTALL_CMD =
-  "claude mcp add cerbereag -e AGENTGUARD_MCP_COLLECTOR_URL=http://localhost:8080 -e AGENTGUARD_API_KEY=ag-your-key -- cerbere-ag-mcp";
+  "pip install ./mcp && claude mcp add cerbereag -e AGENTGUARD_MCP_COLLECTOR_URL=http://localhost:8080 -e AGENTGUARD_API_KEY=ag-your-key -- cerbere-ag-mcp";
 
 export const X_URL = "https://x.com/CerbereAg";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/cerbereag";
