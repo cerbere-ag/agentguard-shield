@@ -66,7 +66,7 @@ export function Topbar() {
             href="/get-started"
             className="inline-flex items-center rounded-sm border border-line-black px-4 py-2.5 font-mono text-sm transition-colors hover:border-amber hover:text-amber"
           >
-            Sign in
+            Get started
           </a>
         </nav>
       </div>
