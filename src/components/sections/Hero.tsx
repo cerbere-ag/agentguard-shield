@@ -35,7 +35,7 @@ export function Hero() {
           </div>
           <div className="mx-auto mt-9 grid max-w-3xl gap-3.5 text-left md:grid-cols-2">
             <div><span className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-paper/40">Python SDK</span><CopyableCode code="pip install cerbere-ag" /></div>
-            <div><span className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-paper/40">MCP · Claude Code, Cursor and others</span><CopyableCode code={MCP_INSTALL_CMD} /></div>
+            <div><span className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-paper/40">MCP · Claude Code (after cloning the repo)</span><CopyableCode code={MCP_INSTALL_CMD} /></div>
           </div>
         </Reveal>
         <Reveal className="relative mx-auto mt-16 max-w-[1120px] text-left">
