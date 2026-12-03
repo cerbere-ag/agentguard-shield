@@ -1,14 +1,14 @@
 import { Reveal } from "@/components/Reveal";
 import { CopyableCode } from "@/components/CopyableCode";
-import { APP, DOCS, GITHUB, MCP_INSTALL_CMD } from "@/lib/constants";
+import { DOCS, GITHUB, MCP_INSTALL_CMD } from "@/lib/constants";
 
 // Preuves vérifiables uniquement. Remplacer ou compléter par des chiffres réels
 // (pilotes, essais en cours, intégrations) dès qu'ils existent.
 const proof = [
-  { k: "Open source", v: "SDK under Apache 2.0" },
-  { k: "Published", v: "pip install cerbere-ag" },
-  { k: "Tested", v: "500+ automated tests" },
-  { k: "Verifiable", v: "Ed25519-signed decisions" },
+  { k: "Deployment", v: "Self-hosted by design" },
+  { k: "Open source", v: "Apache 2.0 core" },
+  { k: "Install", v: "Docker Compose" },
+  { k: "Control", v: "Your infrastructure, your data" },
 ];
 
 export function Hero() {
@@ -29,7 +29,7 @@ export function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-line-black bg-black/30 px-4 py-1.5 font-mono text-[12.5px] text-paper/75 transition-colors hover:border-amber hover:text-amber"
           >
             <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
-            Open-source SDK, live on PyPI
+            Open source · Self-hosted · Free
             <span aria-hidden="true">→</span>
           </a>
 
@@ -39,19 +39,17 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-8 max-w-[62ch] text-[clamp(17px,1.5vw,20px)] text-paper/70">
-            Cerbere AG is the runtime security and observability layer for AI agents. Before every
-            tool call runs, it decides whether the action is allowed, needs a human, or is
-            blocked, and it records every decision.
+            Cerbere AG is the self-hosted runtime security and observability layer for AI agents. It evaluates tool actions before execution, enforces your policies and records every decision inside your infrastructure.
           </p>
         </Reveal>
 
         <Reveal>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
             <a
-              href={APP + "/login"}
+              href="/get-started"
               className="inline-flex items-center rounded-sm bg-brand px-6 py-3 font-mono text-sm text-ink transition hover:brightness-110"
             >
-              Get started free
+              Deploy for free
             </a>
            <a
   href={GITHUB}
@@ -78,7 +76,7 @@ export function Hero() {
 </div>
 <div>
   <span className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-paper/40">
-    MCP · Claude Code, Cursor and others
+    MCP · Claude Code (after cloning the repo)
   </span>
   <CopyableCode code={MCP_INSTALL_CMD} />
 </div>
@@ -96,7 +94,7 @@ export function Hero() {
               <span className="size-2.5 rounded-full bg-paper/20" />
               <span className="size-2.5 rounded-full bg-paper/20" />
               <span className="mx-auto rounded-sm bg-black/40 px-4 py-0.5 font-mono text-[11.5px] text-paper/45">
-                app.cerbereag.site
+                Your local Cerbere dashboard
               </span>
             </div>
             <img
