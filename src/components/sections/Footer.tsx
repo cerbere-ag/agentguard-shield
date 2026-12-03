@@ -1,4 +1,4 @@
-import { APP, DOCS, GITHUB, INSTAGRAM_URL, LINKEDIN_URL, X_URL, YOUTUBE_URL } from "@/lib/constants";
+import { DOCS, GITHUB, INSTAGRAM_URL, LINKEDIN_URL, X_URL, YOUTUBE_URL } from "@/lib/constants";
 import logo from "@/assets/cerbere-logo.jpeg";
 
 const linkColClass = "flex flex-col gap-2 font-mono text-[13px]";
@@ -17,7 +17,7 @@ export function Footer() {
         <div className="mt-1.5 font-mono text-[15px] font-bold tracking-wide">
           CERBERE AG
           <span className="mt-0.5 block text-[11px] font-medium tracking-[0.14em] opacity-65">
-            security and observability layer to control your AI agents in real time
+            Self-hosted runtime security for AI agents
           </span>
         </div>
 
@@ -43,7 +43,7 @@ export function Footer() {
             <div className={headingClass}>Product</div>
             <div className={linkColClass}>
               <a href={DOCS} className={linkClass}>Documentation</a>
-              <a href={APP + "/login"} className={linkClass}>Dashboard</a>
+              <a href="/setup" className={linkClass}>Deployment guide</a>
               <a href="#pricing" className={linkClass}>Pricing</a>
               <a href="#integrations" className={linkClass}>Integrations</a>
             </div>
@@ -69,10 +69,10 @@ export function Footer() {
           </div>
 
           <div>
-            <div className={headingClass}>Legal</div>
+            <div className={headingClass}>Get started</div>
             <div className={linkColClass}>
-              <a href={APP + "/terms"} className={linkClass}>Terms</a>
-              <a href={APP + "/privacy"} className={linkClass}>Privacy</a>
+              <a href="/get-started" className={linkClass}>Free signup</a>
+              <a href="/setup" className={linkClass}>Self-hosting</a>
             </div>
           </div>
         </div>
