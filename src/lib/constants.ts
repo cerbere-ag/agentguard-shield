@@ -1,11 +1,10 @@
 export const APP = "https://app.cerbereag.site";
-export const GITHUB = "https://github.com/chrismsmr-celcom/agentguard";
+export const GITHUB = "https://github.com/chrismsmr-celcom/cerbere-AG";
 export const DOCS = "/docs";
 
 export const MCP_INSTALL_CMD =
-  "claude mcp add cerbereag --transport sse https://app.cerbereag.site/mcp/sse";
+  "claude mcp add cerbereag -e AGENTGUARD_MCP_COLLECTOR_URL=http://localhost:8080 -e AGENTGUARD_API_KEY=ag-your-key -- cerbere-ag-mcp";
 
-// Comptes sociaux à remplacer une fois réellement créés.
 export const X_URL = "https://x.com/CerbereAg";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/cerbereag";
 export const YOUTUBE_URL = "https://www.youtube.com/@cerbereag";
