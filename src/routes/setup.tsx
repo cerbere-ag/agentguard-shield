@@ -32,6 +32,13 @@ function Setup() {
           <h2 className="mt-8 text-xl">4. Create your administrator and connect an agent</h2>
           <pre className="mt-4 overflow-x-auto rounded-sm border border-line-black bg-black/40 p-4 text-sm leading-7 text-brand"><code>docker compose exec collector python -m collector.cli create-admin --email you@company.com</code></pre>
           <p className="mt-3 text-sm leading-6 text-paper/60">Sign in to the dashboard, create an API key and follow the integration guide for your agent framework or MCP client.</p>
+          <h2 className="mt-8 text-xl">Optional: connect Claude Code through MCP</h2>
+          <p className="mt-3 text-sm leading-6 text-paper/60">From the cloned repository, install the MCP server package and point it at your local collector. Replace the example API key with the key created in your dashboard.</p>
+          <pre className="mt-4 overflow-x-auto rounded-sm border border-line-black bg-black/40 p-4 text-sm leading-7 text-brand"><code>{`pip install ./mcp
+claude mcp add cerbereag \\
+  -e AGENTGUARD_MCP_COLLECTOR_URL=http://localhost:8080 \\
+  -e AGENTGUARD_API_KEY=ag-your-key \\
+  -- cerbere-ag-mcp`}</code></pre>
         </section>
 
         <section className="mt-8 grid gap-4 md:grid-cols-2">
