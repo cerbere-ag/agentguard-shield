@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/Reveal";
-import { APP } from "@/lib/constants";
 
 const items = [
   {
@@ -50,12 +49,10 @@ export function Observability() {
           </p>
 
           <a
-            href={APP}
-            target="_blank"
-            rel="noopener"
+            href="/get-started"
             className="mt-6 inline-flex items-center gap-2 rounded-sm bg-coal px-4.5 py-2.5 font-mono text-sm text-amber transition-colors hover:bg-coal/85"
           >
-            Try the Collector
+            Get started with self-hosting
             <span aria-hidden>→</span>
           </a>
         </Reveal>
