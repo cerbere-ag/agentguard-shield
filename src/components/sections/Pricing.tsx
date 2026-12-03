@@ -1,77 +1,4 @@
 import { Reveal } from "@/components/Reveal";
-import { APP } from "@/lib/constants";
-
-const plans = [
-  {
-    name: "Free",
-    tag: "Get to know Cerbere AG",
-    price: "0",
-    per: "",
-    featured: false,
-    features: [
-      "2 connected agents",
-      "Local deployment only",
-      "Prompt injection and exfiltration checks",
-      "7 day audit trail",
-      "Community support",
-    ],
-    cta: { label: "Start free", href: APP + "/login" },
-  },
-  {
-    name: "Pro",
-    tag: "For a small production fleet",
-    price: "49",
-    per: "/mo",
-    featured: true,
-    features: [
-      "5 connected agents",
-      "Local or cloud deployment",
-      "Real time Gmail and Slack alerts",
-      "90 day audit trail",
-      "Signed security decisions",
-      "Email support",
-    ],
-    cta: { label: "Start with Pro", href: APP + "/login" },
-  },
-  {
-    name: "Team",
-    tag: "For multiple teams and agents",
-    price: "199",
-    per: "/mo",
-    featured: false,
-    features: [
-      "10+ connected agents",
-      "Local and cloud, mixed",
-      "Custom policies per agent",
-      "Unlimited audit trail",
-      "SSO and role based access",
-      "Priority support",
-    ],
-    cta: {
-      label: "Talk to sales",
-      href: "mailto:christopher-ag@cerbereag.site?subject=Team%20plan",
-    },
-  },
-  {
-    name: "Enterprise",
-    tag: "High volume, self hosted",
-    price: "Custom",
-    per: "",
-    featured: false,
-    features: [
-      "Unlimited agents",
-      "Self hosted, your data residency",
-      "SLA and support contract",
-      "Custom retention and policies",
-      "Compliance packages",
-      "Dedicated ops channel",
-    ],
-    cta: {
-      label: "Talk to sales",
-      href: "mailto:christopher-ag@cerbereag.site?subject=Enterprise",
-    },
-  },
-];
 
 export function Pricing() {
   return (
@@ -79,75 +6,23 @@ export function Pricing() {
       <div className="wrap">
         <Reveal className="max-w-2xl">
           <span className="eyebrow">pricing</span>
-          <h2 className="mt-3 text-[clamp(26px,3.4vw,36px)]">
-            Start free. Grow into your agent fleet.
-          </h2>
+          <h2 className="mt-3 text-[clamp(26px,3.4vw,36px)]">Free to deploy. Open source to inspect.</h2>
+          <p className="mt-4 text-base leading-7 text-paper/60">Cerbere AG is currently free and self-hosted. No cloud subscription, credit card or hosted account is required.</p>
         </Reveal>
-
-        <div className="mt-12 grid gap-px border border-line-black bg-line-black sm:grid-cols-2 lg:grid-cols-4">
-          {plans.map((p) => (
-            <Reveal
-              key={p.name}
-              className={[
-                "flex",
-                "flex-col",
-                "p-7",
-                p.featured ? "border-t-2 border-amber bg-[oklch(0.17_0.004_60)]" : "bg-ink",
-              ].join(" ")}
-            >
-              <div className="font-mono text-sm font-semibold">{p.name}</div>
-              <div className="mt-1.5 min-h-8 text-[12.5px] text-paper/45">{p.tag}</div>
-
-              <div className="mt-5 font-display text-[34px]">
-                {p.price === "Custom" ? (
-                  <span className="text-2xl">Custom</span>
-                ) : (
-                  <>
-                    <sup className="mr-0.5 text-[15px] font-medium opacity-60">$</sup>
-                    {p.price}
-                    {p.per && (
-                      <span className="font-mono text-[13px] font-normal text-paper/45">
-                        {p.per}
-                      </span>
-                    )}
-                  </>
-                )}
-              </div>
-
-              <ul className="mt-6 flex flex-1 flex-col gap-2.5">
-                {p.features.map((f) => (
-                  <li key={f} className="relative pl-4 text-[13.5px] text-paper/75">
-                    <span className="absolute left-0 font-bold text-amber">·</span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={p.cta.href}
-                className={[
-                  "mt-6",
-                  "inline-flex",
-                  "items-center",
-                  "justify-center",
-                  "rounded-sm",
-                  "px-4",
-                  "py-2.5",
-                  "font-mono",
-                  "text-sm",
-                  "transition-colors",
-                  p.featured
-                    ? "bg-brand text-ink hover:brightness-110"
-                    : "border border-line-black hover:border-amber hover:text-amber",
-                ].join(" ")}
-              >
-                {p.cta.label}
-              </a>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mt-10 max-w-3xl border border-line-black bg-black/20 p-8 md:p-10">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <div className="font-mono text-sm font-semibold">Community</div>
+              <p className="mt-2 text-sm text-paper/45">Open-source self-hosted deployment</p>
+              <div className="mt-5 font-display text-5xl">$0</div>
+            </div>
+            <a href="/get-started" className="inline-flex items-center justify-center rounded-sm bg-brand px-6 py-3 font-mono text-sm text-ink transition hover:brightness-110">Get started free →</a>
+          </div>
+          <ul className="mt-8 grid gap-3 text-sm text-paper/75 sm:grid-cols-2">
+            {["Self-hosted Docker Compose deployment", "Runtime policy enforcement", "Agent and MCP integrations", "Audit and observability", "No credit card", "Your infrastructure, your data"].map((feature) => <li key={feature} className="flex gap-2"><span className="text-amber">✓</span>{feature}</li>)}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
 }
-
