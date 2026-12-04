@@ -76,16 +76,14 @@ function Setup() {
           <h2 className="text-xl">1. Windows — PowerShell</h2>
           <p className="mt-3 text-sm leading-6 text-paper/65">
             Install Git for Windows and Docker Desktop, then open PowerShell.
-            Git for Windows provides Bash, which runs Cerbere's secure
-            initialization script.
+            The repository includes a native PowerShell initialization script.
           </p>
           <Code>{cloneCommand}</Code>
-          <Code>{'& "C:\\Program Files\\Git\\bin\\bash.exe" ./scripts/selfhost-init.sh'}</Code>
+          <Code>{".\\scripts\\selfhost-init.ps1"}</Code>
           <p className="mt-3 text-sm leading-6 text-paper/60">
-            If Git is installed in a different folder, use the path to its
-            <code> bash.exe</code>. You can also run{" "}
-            <code>bash ./scripts/selfhost-init.sh</code> if Bash is already on
-            your PATH.
+            If PowerShell blocks the script, run{" "}
+            <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code>{" "}
+            in the same terminal, then execute the script again.
           </p>
         </section>
 
@@ -95,11 +93,10 @@ function Setup() {
             Install Git for Windows and Docker Desktop. Open CMD, then run:
           </p>
           <Code>{cloneCommand}</Code>
-          <Code>{'"C:\\Program Files\\Git\\bin\\bash.exe" ./scripts/selfhost-init.sh'}</Code>
+          <Code>{'powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\selfhost-init.ps1'}</Code>
           <p className="mt-3 text-sm leading-6 text-paper/60">
-            If Git for Windows is installed elsewhere, replace the path with
-            the location of <code>bash.exe</code>. The initialization command
-            must finish successfully before you start the containers.
+            The initialization command must finish successfully before you
+            start the containers.
           </p>
         </section>
 
