@@ -30,7 +30,7 @@ const APP = "https://app.cerbereag.site";
 
 function Code({ children }: { children: string }) {
   return (
-    <pre className="my-3 overflow-x-auto border border-line-black bg-coal p-4 font-mono text-[13px] leading-relaxed text-paper/90">
+    <pre className="my-3 overflow-x-auto rounded-sm border border-white/20 bg-[#111315] p-4 font-mono text-[13px] leading-relaxed text-[#F5F5F2] shadow-inner [&>code]:text-inherit">
       <code>{children}</code>
     </pre>
   );
