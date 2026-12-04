@@ -10,13 +10,13 @@ export const Route = createFileRoute("/docs")({
       {
         name: "description",
         content:
-          "Set up Cerbere AG: install the Python SDK or the MCP server, run your own collector, and protect LLM and tool calls with policies.",
+          "Install the Cerbere AG Python SDK or MCP server, connect an agent, and deploy the collector and dashboard on your own infrastructure.",
       },
       { property: "og:title", content: "Documentation | Cerbere AG" },
       {
         property: "og:description",
         content:
-          "Install the SDK, configure the collector and connect your agent to Cerbere AG in a few minutes.",
+          "Current installation, SDK, MCP and self-hosting instructions for Cerbere AG.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,8 +25,9 @@ export const Route = createFileRoute("/docs")({
   component: Docs,
 });
 
-const GITHUB = "https://github.com/chrismsmr-celcom/agentguard";
+const PRODUCT_REPO = "https://github.com/chrismsmr-celcom/cerbere-AG";
 const APP = "https://app.cerbereag.site";
+const PUBLIC_MCP = "https://cerbere-ag-mcp.onrender.com/mcp";
 
 function Code({ children }: { children: string }) {
   return (
@@ -101,74 +102,52 @@ const sections: Section[] = [
   {
     id: "install",
     title: "Installation",
-    md: `## Installation (Cerbere AG)
+    md: `## Installation
 
-Requirements: Python 3.11+ and pip.
+Requirements: Python 3.10+ and pip.
 
-SDK only (use this if a Cerbere collector already runs somewhere):
+Install the SDK:
 pip install cerbere-ag
 
 Optional extras:
-pip install "cerbere-ag[signing]"   # verify signed policy decisions (Ed25519)
-pip install "cerbere-ag[pii]"       # advanced PII detection via Presidio
-pip install "cerbere-ag[redis]"     # distributed rate limiting / LLM Judge cache
-pip install "cerbere-ag[ml]"        # local ML classifier (torch + transformers)
+pip install "cerbere-ag[signing]"   # verify Ed25519-signed server decisions
+pip install "cerbere-ag[pii]"       # advanced PII detection with Presidio
+pip install "cerbere-ag[redis]"     # Redis-backed features
+pip install "cerbere-ag[ml]"        # local ML classifier (PyTorch + Transformers)
 
-Self-hosted collector:
-git clone ${GITHUB}.git
-cd agentguard
-pip install -r requirements.txt
-gunicorn wsgi:app --bind 0.0.0.0:8080
-
-Check it responds:
-curl http://localhost:8080/api/metrics
-
-Docker:
-cp env.example .env
-python -c "import secrets; print('ag-' + secrets.token_urlsafe(32))"   # put the key in .env
-docker compose up -d
-`,
+The Python wheel contains the SDK. The self-hosted collector and dashboard are deployed separately with Docker Compose. See the self-hosting section below.`,
     body: (
       <>
         <p className="text-paper/70">
-          You need Python 3.11+ and pip. There are two ways in, depending on whether a collector
-          already runs for you.
+          The published Python package is <Inline>cerbere-ag</Inline>. It supports Python 3.10 and newer.
+          Install the SDK in the same environment as your agent:
         </p>
-
-        <Sub>SDK only</Sub>
-        <p className="text-paper/70">
-          Use this when a Cerbere collector already exists, hosted or self-hosted.
+        <Code>python -m pip install cerbere-ag</Code>
+        <p className="text-paper/70">Optional extras:</p>
+        <Code>{`python -m pip install "cerbere-ag[signing]"   # Ed25519 verification
+python -m pip install "cerbere-ag[pii]"       # Presidio PII detection
+python -m pip install "cerbere-ag[redis]"     # Redis-backed features
+python -m pip install "cerbere-ag[ml]"        # local ML classifier`}</Code>
+        <p className="text-paper/60 text-sm leading-6">
+          The SDK package does not install the collector or dashboard. For a complete local deployment,
+          follow <a className="text-amber underline" href="#self-hosting">Self-hosting</a>.
         </p>
-        <Code>pip install cerbere-ag</Code>
-        <p className="text-paper/70">Optional extras, installed the same way:</p>
-        <Code>{`pip install "cerbere-ag[signing]"   # verify signed policy decisions (Ed25519)
-pip install "cerbere-ag[pii]"       # advanced PII detection via Presidio
-pip install "cerbere-ag[redis]"     # distributed rate limiting / LLM Judge cache
-pip install "cerbere-ag[ml]"        # local ML classifier (torch + transformers)`}</Code>
-
-        <Sub>Self-hosted collector</Sub>
-        <Code>{`git clone ${GITHUB}.git
-cd agentguard
-pip install -r requirements.txt
-gunicorn wsgi:app --bind 0.0.0.0:8080`}</Code>
-        <p className="text-paper/70">
-          The collector listens on <Inline>http://localhost:8080</Inline>. Check that it answers:
+        <p className="mt-3 text-sm text-paper/60">
+          Package and release details:{" "}
+          <a className="text-amber underline" href="https://pypi.org/project/cerbere-ag/" target="_blank" rel="noreferrer">PyPI — cerbere-ag</a>.
         </p>
-        <Code>curl http://localhost:8080/api/metrics</Code>
-
-        <Sub>Docker</Sub>
-        <Code>{`cp env.example .env
-python -c "import secrets; print('ag-' + secrets.token_urlsafe(32))"   # put the key in .env
-docker compose up -d`}</Code>
       </>
     ),
   },
   {
     id: "quickstart",
     title: "Quick start",
-    md: `## Quick start (Cerbere AG)
+    md: `## Quick start
 
-Create the client once, then wrap LLM calls and tool calls with decorators.
+Install the SDK:
+pip install cerbere-ag
+
+Connect it to your collector and wrap the functions that call tools or an LLM:
 
 from agentguard import AgentGuard
 
@@ -176,200 +155,340 @@ guard = AgentGuard(
     collector_url="http://localhost:8080",
     api_key="ag-your-key",
     agent_id="my-agent",
-    max_budget=10.0,
-    block_on_high=True,
-    use_ml=True,
-    use_llm_judge=True,
 )
 
-@guard.guard_llm_call
-def call_openai(messages):
-    return client.chat.completions.create(model="gpt-4o", messages=messages)
-
-@guard.guard_tool_call
+@guard.guard_tool_call("send_email")
 def send_email(to, subject, body):
     return email_service.send(to, subject, body)
-`,
+
+@guard.guard_llm_call
+def call_model(messages):
+    return client.chat.completions.create(model="gpt-4o", messages=messages)
+
+Use a unique agent_id for each agent. Replace the URL and key with values from your collector/dashboard.`,
     body: (
       <>
         <p className="text-paper/70">
-          Create the client once, then wrap your LLM calls and tool calls with decorators. Cerbere
-          checks each call before it runs and records the decision.
+          Install the SDK, then point it at your collector. The example assumes your collector is
+          reachable at <Inline>http://localhost:8080</Inline> and that you have created an API key.
         </p>
+        <Code>python -m pip install cerbere-ag</Code>
         <Code>{`from agentguard import AgentGuard
 
 guard = AgentGuard(
     collector_url="http://localhost:8080",
     api_key="ag-your-key",
     agent_id="my-agent",
-    max_budget=10.0,
-    block_on_high=True,
-    use_ml=True,
-    use_llm_judge=True,
-)`}</Code>
-        <Sub>Protect an LLM call</Sub>
-        <Code>{`@guard.guard_llm_call
-def call_openai(messages):
+)
+
+@guard.guard_tool_call("send_email")
+def send_email(to, subject, body):
+    return email_service.send(to, subject, body)
+
+@guard.guard_llm_call
+def call_model(messages):
     return client.chat.completions.create(
         model="gpt-4o",
         messages=messages,
     )`}</Code>
-        <Sub>Protect a tool call</Sub>
-        <Code>{`@guard.guard_tool_call
-def send_email(to, subject, body):
-    return email_service.send(to, subject, body)`}</Code>
+        <p className="text-paper/70">
+          Use a distinct <Inline>agent_id</Inline> for each agent so policy, budget and runtime
+          status can be scoped to that agent. Replace the sample API key and collector URL with
+          credentials and an address from your own deployment.
+        </p>
+        <Sub>Track data entering outside guarded tools</Sub>
+        <p className="text-paper/70">
+          If sensitive data enters through a database driver, environment variable or another
+          uninstrumented source, register it with <Inline>track_input</Inline> so taint tracking
+          can follow it:
+        </p>
+        <Code>{`row = guard.track_input(
+    db.fetch_one(query),
+    source="customer_db",
+    level="CONFIDENTIAL",
+)`}</Code>
+        <Sub>Runtime behavior</Sub>
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-paper/70 marker:text-amber">
+          <li>Tool and LLM calls are evaluated before the wrapped function executes.</li>
+          <li>Depending on policy and risk, an action can be allowed, blocked or held for approval.</li>
+          <li>The SDK defaults to fail-closed behavior when enforcement cannot be completed. Only enable fail-open mode if you explicitly accept that risk.</li>
+          <li>See the product repository's Quickstart and API source for the version-specific behavior.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "self-hosting",
+    title: "Self-hosting",
+    md: `## Self-hosting
+
+Requirements: Docker 24+ with the Docker Compose plugin. The default stack runs the collector, dashboard, PostgreSQL and Redis.
+
+macOS / Linux:
+git clone https://github.com/chrismsmr-celcom/cerbere-AG.git
+cd cerbere-AG
+./scripts/selfhost-init.sh
+docker compose up -d --build
+docker compose exec collector python -m collector.cli create-admin --email you@company.com
+
+Windows PowerShell:
+git clone https://github.com/chrismsmr-celcom/cerbere-AG.git
+Set-Location cerbere-AG
+.\scripts\selfhost-init.ps1
+docker compose up -d --build
+docker compose exec collector python -m collector.cli create-admin --email you@company.com
+
+Then open http://localhost:8080/login. Health check: http://localhost:8080/healthz.
+
+For production, configure HTTPS, public URL, CORS, secure cookies and trusted proxies. Read docs/SELF_HOSTING.md before exposing the instance publicly.`,
+    body: (
+      <>
+        <p className="text-paper/70">
+          The supported self-hosted deployment uses Docker Compose. It starts the collector,
+          dashboard, PostgreSQL and Redis. Allow at least 2 vCPU and 2 GB RAM for the default
+          rules-based deployment; local ML needs additional memory.
+        </p>
+        <Sub>macOS and Linux</Sub>
+        <Code>{`git clone ${PRODUCT_REPO}.git
+cd cerbere-AG
+./scripts/selfhost-init.sh
+docker compose up -d --build
+docker compose exec collector python -m collector.cli create-admin --email you@company.com`}</Code>
+        <Sub>Windows — PowerShell</Sub>
+        <p className="text-paper/70">
+          Install Git for Windows and Docker Desktop with the WSL 2 backend. Open PowerShell:
+        </p>
+        <Code>{`git clone ${PRODUCT_REPO}.git
+Set-Location cerbere-AG
+.\\scripts\\selfhost-init.ps1
+docker compose up -d --build
+docker compose exec collector python -m collector.cli create-admin --email you@company.com`}</Code>
+        <p className="text-paper/60 text-sm leading-6">
+          If PowerShell blocks the script, run <Inline>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</Inline>
+          in that terminal, then execute the script again. The initialization script creates a
+          private <Inline>.env</Inline> file and refuses to overwrite an existing one.
+        </p>
+        <Sub>Open the dashboard</Sub>
+        <Code>{`# Health check
+curl http://localhost:8080/healthz
+
+# Dashboard login
+http://localhost:8080/login`}</Code>
+        <p className="text-paper/70">
+          Create the first administrator with the command above, choose a password when prompted,
+          then sign in and create an API key for your agents.
+        </p>
+        <Sub>Production deployment</Sub>
+        <p className="text-paper/70">
+          Do not expose the default HTTP setup directly to the internet. Put a reverse proxy with
+          HTTPS in front of it, configure <Inline>AGENTGUARD_PUBLIC_URL</Inline>,
+          <Inline> AGENTGUARD_CORS_ORIGINS</Inline>, <Inline>AGENTGUARD_COOKIE_SECURE=true</Inline>
+          and <Inline>AGENTGUARD_TRUSTED_PROXIES</Inline>, and keep public signup disabled.
+          Review the complete configuration, backup, TLS, SSO and upgrade guidance in{" "}
+          <a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/docs/SELF_HOSTING.md`} target="_blank" rel="noreferrer">docs/SELF_HOSTING.md</a>.
+        </p>
       </>
     ),
   },
   {
     id: "config",
     title: "Configuration",
-    md: `## Configuration (Cerbere AG collector, environment variables)
+    md: `## Configuration
 
-AGENTGUARD_API_KEY         collector authentication key
-AGENTGUARD_DB_TYPE         sqlite | postgres
-DATABASE_URL               connection string when using postgres
-AGENTGUARD_USE_ML          enable the local ML classifier
-AGENTGUARD_MODEL_PATH      path to the ML model
-AGENTGUARD_ML_THRESHOLD    ML decision threshold (example: 0.80)
-AGENTGUARD_USE_LLM_JUDGE   enable the LLM Judge for ambiguous cases
-DEEPSEEK_API_KEY           key for the model used by the LLM Judge
-AGENTGUARD_JUDGE_MODEL     judge model name (example: deepseek-chat)
-AGENTGUARD_BLOCK_ON_AMBIGUOUS  block when the judge is unsure
-AGENTGUARD_RATE_LIMIT      example: 300 per minute
-AGENTGUARD_SPAN_RATE_LIMIT example: 150 per minute
-AGENTGUARD_LOG_LEVEL       example: INFO
-`,
+SDK constructor:
+AgentGuard(
+    collector_url="http://localhost:8080",
+    api_key="ag-your-key",
+    agent_id="my-agent",
+    max_budget=10.0,
+    block_on_high=True,
+    fail_open=False,
+)
+
+Useful SDK environment variables:
+AGENTGUARD_COLLECTOR_URL
+AGENTGUARD_API_KEY
+AGENTGUARD_AGENT_ID
+AGENTGUARD_FAIL_OPEN
+AGENTGUARD_STATUS_MAX_AGE
+AGENTGUARD_WAIT_FOR_APPROVAL
+AGENTGUARD_APPROVAL_TIMEOUT
+
+Collector settings are configured in the deployment .env file. Do not copy environment variable names from older examples; consult docs/SELF_HOSTING.md and .env.selfhost.example in the product repository for the complete current list.`,
     body: (
       <>
         <p className="text-paper/70">
-          The collector reads its settings from environment variables. These are the ones you will
-          use most.
+          The SDK accepts explicit constructor arguments and selected environment variables.
+          For secrets, use environment variables or a secret manager rather than hard-coding them.
         </p>
         <div className="mt-4 overflow-x-auto border border-line-black">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead>
               <tr className="border-b border-line-black text-paper/50">
-                <th className="px-4 py-2.5 font-mono text-xs font-medium">Variable</th>
-                <th className="px-4 py-2.5 font-mono text-xs font-medium">What it does</th>
+                <th className="px-4 py-2.5 font-mono text-xs font-medium">Setting</th>
+                <th className="px-4 py-2.5 font-mono text-xs font-medium">Purpose</th>
               </tr>
             </thead>
             <tbody className="text-paper/75">
               {[
-                ["AGENTGUARD_API_KEY", "Collector authentication key"],
-                ["AGENTGUARD_DB_TYPE", "sqlite or postgres"],
-                ["DATABASE_URL", "Connection string when using postgres"],
-                ["AGENTGUARD_USE_ML", "Enable the local ML classifier"],
-                ["AGENTGUARD_MODEL_PATH", "Path to the ML model"],
-                ["AGENTGUARD_ML_THRESHOLD", "ML decision threshold, for example 0.80"],
-                ["AGENTGUARD_USE_LLM_JUDGE", "Enable the LLM Judge for ambiguous cases"],
-                ["DEEPSEEK_API_KEY", "Key for the model the LLM Judge calls"],
-                ["AGENTGUARD_JUDGE_MODEL", "Judge model name, for example deepseek-chat"],
-                ["AGENTGUARD_BLOCK_ON_AMBIGUOUS", "Block when the judge is unsure"],
-                ["AGENTGUARD_RATE_LIMIT", "Request limit, for example 300 per minute"],
-                ["AGENTGUARD_SPAN_RATE_LIMIT", "Span ingestion limit, for example 150 per minute"],
-                ["AGENTGUARD_LOG_LEVEL", "Log verbosity, for example INFO"],
+                ["AGENTGUARD_COLLECTOR_URL", "Default collector URL when collector_url is not passed."],
+                ["AGENTGUARD_API_KEY", "Authenticates the SDK with the collector."],
+                ["AGENTGUARD_AGENT_ID", "Default agent identity; use a unique value per agent."],
+                ["AGENTGUARD_FAIL_OPEN", "Overrides fail-closed behavior when explicitly enabled."],
+                ["AGENTGUARD_STATUS_MAX_AGE", "Maximum age of collector status before the SDK treats it as stale; default 300 seconds, 0 disables the check."],
+                ["AGENTGUARD_WAIT_FOR_APPROVAL", "Controls whether the SDK waits for a human approval."],
+                ["AGENTGUARD_APPROVAL_TIMEOUT", "Approval wait timeout in seconds."],
               ].map(([name, desc]) => (
                 <tr key={name} className="border-b border-line-black last:border-0">
-                  <td className="px-4 py-2.5 align-top font-mono text-[12.5px] text-amber">
-                    {name}
-                  </td>
+                  <td className="px-4 py-2.5 align-top font-mono text-[12px] text-amber">{name}</td>
                   <td className="px-4 py-2.5 align-top">{desc}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-sm leading-6 text-paper/60">
+          Collector configuration is separate from SDK configuration. The authoritative list of
+          deployment variables is <a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/.env.selfhost.example`} target="_blank" rel="noreferrer">.env.selfhost.example</a>;
+          operational guidance is in <a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/docs/SELF_HOSTING.md`} target="_blank" rel="noreferrer">docs/SELF_HOSTING.md</a>.
+        </p>
       </>
     ),
   },
   {
     id: "mcp",
     title: "MCP server",
-    md: `## MCP server (Cerbere AG)
+    md: `## MCP server
 
-If your agent runs on a client that supports the Model Context Protocol (Claude, Cursor, ...), use the MCP server instead of wiring the SDK by hand.
+Public hosted MCP endpoint (Streamable HTTP):
+${PUBLIC_MCP}
 
+The public endpoint requires no authentication and exposes only non-tenant-scoped utility tools:
+- check_prompt_security
+- redact_pii
+- calculate_token_cost
+
+Do not use the legacy /mcp/sse endpoint.
+
+For a local MCP client connected to your own collector:
 pip install cerbere-ag-mcp
 
-Connect Claude Code to the hosted server:
-claude mcp add cerbereag --transport sse ${APP}/mcp/sse
+Configure the client to run the cerbere-ag-mcp command over stdio and provide:
+AGENTGUARD_MCP_COLLECTOR_URL
+AGENTGUARD_API_KEY
+AGENTGUARD_AGENT_ID
 
-Claude Desktop and Cursor configuration snippets: ${GITHUB}/blob/main/README_MCP.md
-`,
+See README_MCP.md in the product repository for client configuration examples and the complete tool list.`,
     body: (
       <>
         <p className="text-paper/70">
-          If your agent runs on a client that supports the Model Context Protocol (Claude, Cursor
-          and others), use the MCP server instead of wiring the SDK by hand.
+          The hosted public MCP service uses Streamable HTTP. It exposes a limited set of
+          non-tenant-scoped utilities and does not expose tenant audit data or privileged
+          tool execution.
         </p>
-        <Code>pip install cerbere-ag-mcp</Code>
-        <Sub>Connect Claude Code to the hosted server</Sub>
-        <Code>{`claude mcp add cerbereag --transport sse ${APP}/mcp/sse`}</Code>
+        <Sub>Hosted public endpoint</Sub>
+        <Code>{PUBLIC_MCP}</Code>
         <p className="text-paper/70">
-          Claude Desktop and Cursor configuration snippets, plus the list of exposed tools, are in{" "}
-          <a
-            href={`${GITHUB}/blob/main/README_MCP.md`}
-            target="_blank"
-            rel="noopener"
-            className="text-amber underline-offset-4 hover:underline"
-          >
-            README_MCP.md
-          </a>
-          .
+          Add the URL as a custom MCP connector using no authentication. Available public tools:
+          <Inline>check_prompt_security</Inline>, <Inline>redact_pii</Inline> and{" "}
+          <Inline>calculate_token_cost</Inline>. The legacy <Inline>/mcp/sse</Inline> route should
+          not be used.
+        </p>
+        <Sub>Local MCP server (stdio)</Sub>
+        <Code>python -m pip install cerbere-ag-mcp</Code>
+        <p className="text-paper/70">
+          For a local MCP client connected to your own collector, use this configuration shape:
+        </p>
+        <Code>{`{
+  "mcpServers": {
+    "cerbereag": {
+      "command": "cerbere-ag-mcp",
+      "env": {
+        "AGENTGUARD_MCP_COLLECTOR_URL": "http://localhost:8080",
+        "AGENTGUARD_API_KEY": "ag-your-key",
+        "AGENTGUARD_AGENT_ID": "my-agent"
+      }
+    }
+  }
+}`}</Code>
+        <p className="text-paper/70">
+          The local stdio server has additional tenant-scoped tools. Keep its API key private.
+          Find complete Claude Desktop and Cursor examples in{" "}
+          <a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/README_MCP.md`} target="_blank" rel="noreferrer">README_MCP.md</a>.
         </p>
       </>
     ),
   },
   {
     id: "dashboard",
-    title: "Dashboard",
-    md: `## Dashboard (Cerbere AG)
+    title: "Dashboard and troubleshooting",
+    md: `## Dashboard and troubleshooting
 
-The collector serves a dashboard with agent traces, policy decisions, the human approval queue and daily activity.
-Self-hosted: open your collector URL. Hosted: ${APP}
-`,
+Self-hosted dashboard: open the collector URL, normally http://localhost:8080/login.
+Hosted dashboard: ${APP}
+
+Useful self-hosted commands:
+docker compose ps
+docker compose logs -f collector
+docker compose exec collector python -m collector.cli create-admin --email you@company.com
+
+Health endpoint:
+http://localhost:8080/healthz
+
+For deployment, database backups, migrations, SSO, licensing and troubleshooting, see docs/SELF_HOSTING.md and docs/QUICKSTART.md in the product repository.`,
     body: (
       <>
         <p className="text-paper/70">
-          The collector serves a dashboard with agent traces, policy decisions, the human approval
-          queue and daily activity. Self-hosted, open your collector URL. For the hosted version,
-          sign in at{" "}
-          <a
-            href={APP}
-            target="_blank"
-            rel="noopener"
-            className="text-amber underline-offset-4 hover:underline"
-          >
-            app.cerbereag.site
-          </a>
-          .
+          The dashboard shows agent activity, traces, policy decisions and approval workflows.
+          For your hosted workspace, open{" "}
+          <a className="text-amber underline" href={APP} target="_blank" rel="noreferrer">{APP}</a>.
+          For a self-hosted deployment, use the URL of your collector (default{" "}
+          <Inline>http://localhost:8080/login</Inline>).
         </p>
+        <Sub>Useful diagnostics</Sub>
+        <Code>{`docker compose ps
+docker compose logs -f collector
+docker compose logs --tail 100 postgres
+docker compose logs --tail 100 redis
+curl http://localhost:8080/healthz`}</Code>
+        <p className="text-paper/70">
+          Do not run <Inline>docker compose down -v</Inline> as a troubleshooting shortcut:
+          it removes persistent volumes and can delete your database.
+        </p>
+        <Sub>Detailed product documentation</Sub>
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-paper/70 marker:text-amber">
+          <li><a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/docs/QUICKSTART.md`} target="_blank" rel="noreferrer">Quickstart and troubleshooting</a></li>
+          <li><a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/docs/SELF_HOSTING.md`} target="_blank" rel="noreferrer">Self-hosting, HTTPS, backups and upgrades</a></li>
+          <li><a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/docs/POSTGRESQL.md`} target="_blank" rel="noreferrer">PostgreSQL configuration and backups</a></li>
+          <li><a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/docs/BENCHMARK.md`} target="_blank" rel="noreferrer">Benchmark methodology and results</a></li>
+          <li><a className="text-amber underline" href={`${PRODUCT_REPO}/blob/main/README_MCP.md`} target="_blank" rel="noreferrer">MCP server tools and client setup</a></li>
+        </ul>
       </>
     ),
   },
   {
-    id: "support",
-    title: "Support and source",
-    md: `## Support and source (Cerbere AG)
+    id: "source",
+    title: "Source and support",
+    md: `## Source and support
 
-Source code (SDK and collector): ${GITHUB}
-Report a bug or ask a question: open an issue on the same repository.
-`,
+Product source (SDK, collector, MCP and documentation):
+${PRODUCT_REPO}
+
+Website source:
+https://github.com/cerbere-ag/agentguard-shield
+
+Open an issue in the product repository for SDK, collector or MCP bugs. Include the Cerbere version, deployment method and a redacted error/log excerpt. Never publish API keys, .env files or customer data.`,
     body: (
-      <ul className="list-disc space-y-2 pl-5 text-paper/70 marker:text-amber">
+      <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-paper/70 marker:text-amber">
         <li>
-          Source code for the SDK and collector:{" "}
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noopener"
-            className="text-amber underline-offset-4 hover:underline"
-          >
-            github.com/chrismsmr-celcom/agentguard
-          </a>
+          Product source — SDK, collector, MCP server and operational docs:{" "}
+          <a className="text-amber underline" href={PRODUCT_REPO} target="_blank" rel="noreferrer">cerbere-AG</a>.
         </li>
-        <li>Report a bug or ask a question by opening an issue on that repository.</li>
+        <li>
+          Website source:{" "}
+          <a className="text-amber underline" href="https://github.com/cerbere-ag/agentguard-shield" target="_blank" rel="noreferrer">agentguard-shield</a>.
+        </li>
+        <li>Report product bugs in the product repository. Redact API keys, secrets, customer data and private traces before sharing logs.</li>
       </ul>
     ),
   },
@@ -381,21 +500,10 @@ function Docs() {
       <header className="sticky top-0 z-50 border-b border-line-black bg-ink/85 backdrop-blur-md">
         <div className="wrap flex h-[68px] items-center justify-between">
           <a href="/" className="flex items-center gap-2.5 font-mono text-[17px] font-bold">
-            <img
-              src={logo}
-              alt="Cerbere AG logo"
-              className="size-8 shrink-0 border border-amber/40 object-cover"
-            />
-            <span>
-              CERBERE<span className="text-amber">&nbsp;AG</span>
-            </span>
+            <img src={logo} alt="Cerbere AG logo" className="size-8 shrink-0 border border-amber/40 object-cover" />
+            <span>CERBERE<span className="text-amber">&nbsp;AG</span></span>
           </a>
-          <Link
-            to="/"
-            className="font-mono text-sm text-paper/70 transition-colors hover:text-amber"
-          >
-            ← Back to site
-          </Link>
+          <Link to="/" className="font-mono text-sm text-paper/70 transition-colors hover:text-amber">← Back to site</Link>
         </div>
       </header>
 
@@ -403,13 +511,7 @@ function Docs() {
         <aside className="hidden lg:block">
           <nav className="sticky top-28 flex flex-col gap-2.5 font-mono text-sm">
             {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="text-paper/60 transition-colors hover:text-amber"
-              >
-                {s.title}
-              </a>
+              <a key={s.id} href={`#${s.id}`} className="text-paper/60 transition-colors hover:text-amber">{s.title}</a>
             ))}
           </nav>
         </aside>
@@ -419,22 +521,19 @@ function Docs() {
             <span className="eyebrow">docs</span>
             <h1 className="mt-3 text-[clamp(30px,4.4vw,44px)] leading-[1.1]">Set up Cerbere AG</h1>
             <p className="mt-4 max-w-xl text-paper/70">
-              Cerbere AG sits between your agents and the actions they take. This page covers the
-              install, the configuration, and the two ways to connect an agent: the Python SDK or
-              the MCP server. Every section has a button that copies it as plain text you can paste
-              into an LLM.
+              Install the Python SDK, connect an MCP client, or run the collector and dashboard
+              inside your own infrastructure. These instructions follow the current product
+              repository and its published package configuration.
+            </p>
+            <p className="mt-3 text-xs text-paper/45">
+              Product documentation source:{" "}
+              <a className="text-amber underline" href={PRODUCT_REPO} target="_blank" rel="noreferrer">cerbere-AG on GitHub</a>.
             </p>
           </Reveal>
 
           <nav className="mt-8 flex gap-4 overflow-x-auto font-mono text-sm lg:hidden">
             {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="shrink-0 text-paper/60 transition-colors hover:text-amber"
-              >
-                {s.title}
-              </a>
+              <a key={s.id} href={`#${s.id}`} className="shrink-0 text-paper/60 transition-colors hover:text-amber">{s.title}</a>
             ))}
           </nav>
 
@@ -452,4 +551,3 @@ function Docs() {
     </div>
   );
 }
-
