@@ -22,7 +22,7 @@ const startCommand =
 
 function Code({ children }: { children: string }) {
   return (
-    <pre className="mt-4 overflow-x-auto rounded-sm border border-line-black bg-black/40 p-4 text-sm leading-7 text-brand">
+    <pre className="mt-4 overflow-x-auto rounded-sm border border-white/20 bg-[#111315] p-4 font-mono text-sm leading-7 text-[#F5F5F2] shadow-inner [&>code]:text-inherit">
       <code>{children}</code>
     </pre>
   );
