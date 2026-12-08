@@ -40,6 +40,15 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
           <div className="font-mono text-xs uppercase tracking-wider text-amber">Key takeaway</div>
           <p className="mt-3 text-[16px] leading-7 text-paper/85">{post.takeaway}</p>
         </Reveal>
+        <section className="mt-14 border-t border-line-black pt-8">
+          <h2 className="text-lg">Standards and further reading</h2>
+          <ul className="mt-4 space-y-2 text-sm text-paper/60">
+            <li><a className="underline decoration-paper/25 underline-offset-4 hover:text-amber" href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP AI Agent Security Cheat Sheet</a></li>
+            <li><a className="underline decoration-paper/25 underline-offset-4 hover:text-amber" href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for Agentic Applications</a></li>
+            <li><a className="underline decoration-paper/25 underline-offset-4 hover:text-amber" href="https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/" target="_blank" rel="noopener noreferrer">Microsoft Security: lessons from agentic AI red teaming</a></li>
+            <li><a className="underline decoration-paper/25 underline-offset-4 hover:text-amber" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-102e2026.ipd.pdf" target="_blank" rel="noopener noreferrer">NIST: Adversarial Machine Learning and Agentic Systems (2026 draft)</a></li>
+          </ul>
+        </section>
         <section className="mt-16 border-t border-line-black pt-8">
           <h2 className="text-xl">Explore related engineering guides</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
