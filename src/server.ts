@@ -73,7 +73,8 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);\n      return await addHtmlEtag(request, normalized);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return await addHtmlEtag(request, normalized);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
