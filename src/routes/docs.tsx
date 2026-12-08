@@ -494,6 +494,69 @@ Open an issue in the product repository for SDK, collector or MCP bugs. Include 
       </ul>
     ),
   },
+
+  {
+    id: "integrations",
+    title: "Integration coverage",
+    md: `## Integration coverage
+
+| Integration | Status | Coverage |
+|---|---|---|
+| Python SDK | Available | Instrumented LLM and tool calls |
+| MCP Gateway | Available | MCP tool calls routed through the gateway |
+| MCP advisory server | Available | Security checks explicitly requested by the agent |
+| Claude Code hooks | Experimental | PreToolUse enforcement; other supported events are telemetry |
+| Cursor hooks | Experimental | Configured pre-tool, shell and MCP execution hooks |
+| OpenAI Codex hooks | Experimental | PreToolUse and PermissionRequest enforcement; post-tool/lifecycle telemetry |
+| Other MCP clients | Protocol-compatible | MCP-routed calls only |
+| LangChain, CrewAI, OpenAI Agents SDK, Google ADK, Pydantic AI | Planned | Dedicated adapters are not shipped |
+
+Only intercepted traffic is governed. MCP compatibility does not mean a native adapter exists.`,
+    body: (
+      <>
+        <p className="text-paper/70">Choose the integration based on where your agent executes actions. Cerbere does not replace your model, framework or orchestrator.</p>
+        <div className="my-6 grid gap-3 md:grid-cols-3">
+          <div className="border border-line-black bg-coal/50 p-4"><p className="font-mono text-xs text-amber">AVAILABLE</p><h3 className="mt-2 text-paper">Python SDK</h3><p className="mt-2 text-sm text-paper/65">Wrap the LLM and tool functions you own.</p></div>
+          <div className="border border-line-black bg-coal/50 p-4"><p className="font-mono text-xs text-amber">AVAILABLE</p><h3 className="mt-2 text-paper">MCP Gateway</h3><p className="mt-2 text-sm text-paper/65">Route MCP calls through Cerbere before forwarding upstream.</p></div>
+          <div className="border border-line-black bg-coal/50 p-4"><p className="font-mono text-xs text-amber">EXPERIMENTAL</p><h3 className="mt-2 text-paper">Native hooks</h3><p className="mt-2 text-sm text-paper/65">Use supported pre-execution hooks and validate host versions.</p></div>
+        </div>
+        <p className="text-sm text-paper/60">See the <a className="text-amber underline" href="https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/AGENT_INTEGRATIONS.md" target="_blank" rel="noreferrer">complete integration matrix</a> for per-agent event coverage and setup guides.</p>
+      </>
+    ),
+  },
+  {
+    id: "security-boundaries",
+    title: "Security model and boundaries",
+    md: `## Security model and boundaries
+
+Agent action → configured SDK wrapper, MCP gateway route or native hook → collector and policy evaluation → ALLOW, BLOCK or REQUIRE APPROVAL → evidence and telemetry.
+
+Only intercepted traffic is governed. A gateway cannot inspect direct connections that bypass it. MCP advisory tools run only when explicitly called. Native hooks cover only events emitted by the host and matched by the configured hook. MCP alone does not automatically intercept direct shell, filesystem, browser or network activity. Cerbere is not an OS sandbox. Fail-closed behavior depends on integration and configuration. Use least privilege, credential isolation, network controls and OS/container sandboxing.`,
+    body: (
+      <>
+        <p className="text-paper/70">This is the decision path for an instrumented action. Calls that bypass the configured integration are outside this path.</p>
+        <div className="my-6 border border-line-black bg-[#111315] p-4 md:p-6">
+          <div className="grid gap-2 text-center">
+            <div className="border border-white/20 p-3 text-sm text-paper">Agent proposes a tool or model action</div>
+            <div className="text-amber">↓</div>
+            <div className="grid gap-2 md:grid-cols-3"><div className="border border-amber/40 p-3 text-sm text-paper">Python SDK wrapper</div><div className="border border-amber/40 p-3 text-sm text-paper">MCP Gateway route</div><div className="border border-amber/40 p-3 text-sm text-paper">Supported native hook</div></div>
+            <div className="text-amber">↓</div>
+            <div className="border border-white/20 p-3 text-sm text-paper">Collector + policy engine + data/risk context</div>
+            <div className="text-amber">↓</div>
+            <div className="grid gap-2 md:grid-cols-3"><div className="border border-emerald-700/60 p-3 text-emerald-400">ALLOW</div><div className="border border-amber/50 p-3 text-amber">REQUIRE APPROVAL</div><div className="border border-red-900/70 p-3 text-red-400">BLOCK</div></div>
+          </div>
+        </div>
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-paper/70 marker:text-amber">
+          <li>A gateway cannot inspect direct connections that bypass it.</li>
+          <li>MCP advisory tools are explicit checks, not automatic interception.</li>
+          <li>Post-execution telemetry cannot undo an action that already ran.</li>
+          <li>Cerbere is not an OS sandbox and does not replace host permissions or network isolation.</li>
+          <li>Test collector outages, timeouts, missing credentials and malformed events before production.</li>
+        </ul>
+        <p className="mt-4 text-sm text-paper/60">Read the <a className="text-amber underline" href="https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/AGENT_INTEGRATIONS.md#important-coverage-boundaries" target="_blank" rel="noreferrer">documented coverage boundaries</a>.</p>
+      </>
+    ),
+  },
 ];
 
 function Docs() {
