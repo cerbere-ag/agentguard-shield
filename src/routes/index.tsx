@@ -19,6 +19,14 @@ import { Faq } from "@/components/Faq";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [
+      { rel: "canonical", href: "https://www.cerbereag.site/" },
+      { rel: "alternate", hrefLang: "en", href: "https://www.cerbereag.site/" },
+      { rel: "alternate", hrefLang: "fr", href: "https://www.cerbereag.site/fr" },
+      { rel: "alternate", hrefLang: "es", href: "https://www.cerbereag.site/es" },
+      { rel: "alternate", hrefLang: "zh-Hans", href: "https://www.cerbereag.site/zh" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://www.cerbereag.site/" },
+    ],
     meta: [
       { title: "Cerbere AG | Security and observability layer for AI agents" },
       {
