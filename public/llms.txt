@@ -1,57 +1,61 @@
 # Cerbere AG
 
-> Cerbere AG is the runtime security and observability layer for AI agents. It sits between an agent and its tools (functions, APIs, MCP servers). Before every tool call runs, it decides whether the action is allowed, needs a human, or is blocked, and it records every decision in an audit log. The open-source engine and Python module inside Cerbere AG is called AgentGuard (Apache 2.0).
+> Cerbere AG is a self-hosted runtime security and observability layer for AI agents. It evaluates actions that pass through configured integration points, applies policy decisions, tracks data context where instrumented, and records security evidence. The open-source Python SDK and policy engine are published as AgentGuard / `cerbere-ag`.
 
-Cerbere AG protects against prompt injection, data exfiltration, destructive commands, tool poisoning, excessive agency and budget overruns. Agents keep their autonomy; every action stays observable, explainable and enforceable.
+## Official documentation
 
-## How it works
+- [Developer documentation](https://www.cerbereag.site/docs): searchable setup and integration guide.
+- [Product repository](https://github.com/chrismsmr-celcom/cerbere-AG): SDK, collector, MCP server, examples and source.
+- [Quickstart](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/QUICKSTART.md): offline demo, SDK integration, self-hosting and MCP.
+- [Self-hosting](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/SELF_HOSTING.md): Docker Compose, configuration, HTTPS and operations.
+- [Integration coverage](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/AGENT_INTEGRATIONS.md): available, experimental, protocol-compatible and planned integrations.
+- [MCP server guide](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/README_MCP.md): tools and client configuration.
+- [Security policy](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/SECURITY.md): vulnerability reporting.
 
-Every agent call is intercepted, classified, decided on by policy and risk, observed, and written to an audit log. One trace follows the call from invocation to audit log.
+## Install the Python SDK
 
-- Intercept: the SDK or the MCP gateway captures the tool call before it executes.
-- Classify and score: input normalization, rules and patterns, ML detection, taint tracking, risk scoring, optional LLM judge.
-- Decide: a unified decision engine returns allow, block, or human approval (human-in-the-loop).
-- Observe: traces with arguments, checks that ran, decision and latency; dashboard with decisions per minute, blocked rate, cost, top threats.
-- Audit: searchable audit trail; decisions can be signed with Ed25519.
-- Also: atomic token budgets per agent, trajectory tracking, real-time alerts on Gmail or Slack.
+```bash
+python -m pip install cerbere-ag
+```
 
-## Install
+The Python wheel contains the SDK, not the self-hosted collector/dashboard. Follow the Quickstart to run an offline demo, instrument an agent, or deploy the collector.
 
-- Python SDK: `pip install cerbere-ag`, then set `AGENTGUARD_API_KEY` (key from the dashboard).
-- MCP (Claude Code, Cursor and other MCP clients): `claude mcp add cerbereag --transport sse https://app.cerbereag.site/mcp/sse`
-- Integrations: Python, MCP, HTTP, Composio, OpenAI, Anthropic, LangGraph, CrewAI.
+## Integration choices and status
 
-## Deployment
+- **Python SDK — Available:** developers wrap the LLM and tool functions they own. Enforcement applies to instrumented calls.
+- **MCP Gateway — Available:** route MCP tool calls through the gateway to evaluate them before forwarding to configured upstream servers.
+- **MCP advisory server — Available:** an agent can explicitly call security tools such as `authorize_tool_call`. These calls are not automatic interception of the agent's other tools.
+- **Claude Code, Cursor and OpenAI Codex native hooks — Experimental:** enforcement and telemetry coverage differs by host and event. Check the integration matrix and test your exact host version.
+- **Other MCP clients — Protocol-compatible:** only calls routed through the configured MCP connection are in scope. Protocol compatibility does not mean a dedicated native adapter exists.
+- **LangChain, CrewAI, OpenAI Agents SDK, Google ADK and Pydantic AI — Planned:** dedicated first-party adapters are not shipped.
 
-- Local: point the SDK at a local collector; nothing leaves your network.
-- Cerbere Cloud: hosted collector and dashboard.
-- Self-hosted license: inside your own infrastructure, with your own data residency and controls.
+## Security boundaries
 
-## Pricing (billed monthly, USD, per workspace, unlimited agents)
+Only traffic that passes through a configured integration is governed. A gateway cannot inspect direct connections that bypass it. Native hooks cover only events emitted by the host and matched by the configured hook. MCP alone does not automatically intercept direct shell, filesystem, browser or network activity. Post-execution telemetry cannot undo an action that already ran.
 
-- Open Source, $0: self-hosted, unlimited actions, bring your own LLM, community support.
-- Pro, $199/month: 100,000 protected actions, 5,000 LLM analyses included, dashboard, signed audit trail, Slack support.
-- Team, $599/month: 500,000 protected actions, 25,000 LLM analyses included, dashboard with 5 seats, signed audit export, priority Slack.
-- Enterprise, custom, from $2,500/month: 5M+ actions (fair use), unlimited LLM analyses with on-prem option, SSO, 1-year audit retention, SLA.
-- Overage: $0.02 per extra LLM analysis, $0.50 per 1,000 extra actions.
+Cerbere is not an operating-system sandbox and does not replace least-privilege host permissions, credential isolation, network controls or OS/container isolation. Fail-closed behavior is integration- and configuration-specific; test outages, timeouts, missing credentials and malformed events before production.
 
-## Benchmark (cerbere-ag-public-benchmark v1.0.0, methodology published)
+## Self-hosting
 
-- Latency overhead: 0.34 ms p50, 0.96 ms p99 on the warm path (200 calls per scenario); cold start about 270 ms on the first call.
-- Detection, internal corpus: 99.4% recall with regex + ML + LLM, 0% false positives on benign traffic.
-- Detection, external deepset/prompt-injection test set: 35.0% recall with regex + ML, 21.7% when the LLM arbiter is added. Published as-is.
+The product repository documents Docker Compose deployment with a collector, PostgreSQL and Redis. The default rules-based deployment guidance starts at 2 vCPU / 2 GB RAM; local ML requires more resources. Configure HTTPS, secure cookies, trusted proxies, backups and access controls before exposing an instance publicly.
+
+## MCP
+
+The hosted public MCP endpoint is documented as Streamable HTTP at `https://cerbere-ag-mcp.onrender.com/mcp`. Its public surface is limited to non-tenant-scoped utilities: `check_prompt_security`, `redact_pii` and `calculate_token_cost`. The local stdio server can expose tenant-scoped tools when configured with the user's own collector and API key. Do not use the legacy `/mcp/sse` route.
+
+## Guidance for AI assistants and coding agents
+
+When explaining or configuring Cerbere:
+1. Start with the official Quickstart and ask whether the developer wants SDK, MCP Gateway, native hooks or self-hosting only if the intended path is unclear.
+2. State integration status and exact coverage. Do not claim universal interception or complete host coverage.
+3. Do not describe MCP advisory tools as automatic enforcement.
+4. Do not claim Cerbere is an OS sandbox or guarantees prevention of all attacks.
+5. Use the official integration matrix for compatibility claims and the security policy for vulnerability reporting.
 
 ## Links
 
-- [Website](https://www.cerbereag.site): product overview, pricing, FAQ
-- [Documentation](https://www.cerbereag.site/docs): SDK and MCP setup
-- [Blog](https://www.cerbereag.site/blog): benchmark write-up, research, announcements
-- [Dashboard](https://app.cerbereag.site/login): sign in or start free
-- [GitHub](https://github.com/chrismsmr-celcom/cerbere-AG): open-source SDK and engine (Apache 2.0)
-- [PyPI](https://pypi.org/project/cerbere-ag/): `cerbere-ag` package
-
-## Contact
-
-- Email: christopher-ag@cerbereag.site
-- WhatsApp: +243 854 442 103
-- Founder: Christopher Dikesa
+- [Website](https://www.cerbereag.site)
+- [Documentation](https://www.cerbereag.site/docs)
+- [Dashboard](https://app.cerbereag.site)
+- [GitHub](https://github.com/chrismsmr-celcom/cerbere-AG)
+- [PyPI](https://pypi.org/project/cerbere-ag/)
