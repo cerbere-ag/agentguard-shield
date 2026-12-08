@@ -14,6 +14,14 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogWhyACloudGuardrailIsAContradictionRouteImport } from './routes/blog/why-a-cloud-guardrail-is-a-contradiction'
 import { Route as BlogDetectingPromptInjectionInProductionRouteImport } from './routes/blog/detecting-prompt-injection-in-production'
+import { Route as BlogAiAgentGovernanceRuntimeControlsRouteImport } from './routes/blog/ai-agent-governance-runtime-controls'
+import { Route as BlogAiAgentSecretLeakagePreventionRouteImport } from './routes/blog/ai-agent-secret-leakage-prevention'
+import { Route as BlogAiAgentDataLineageTaintTrackingRouteImport } from './routes/blog/ai-agent-data-lineage-taint-tracking'
+import { Route as BlogAiAgentAuditTrailEvidenceRouteImport } from './routes/blog/ai-agent-audit-trail-evidence'
+import { Route as BlogSecretMaskingForAiAgentsRouteImport } from './routes/blog/secret-masking-for-ai-agents'
+import { Route as BlogMcpServerSecurityToolPoisoningRouteImport } from './routes/blog/mcp-server-security-tool-poisoning'
+import { Route as BlogAgentMemoryPoisoningRagSecurityRouteImport } from './routes/blog/agent-memory-poisoning-rag-security'
+import { Route as BlogMultiAgentSecurityIdentityPrivilegeBoundariesRouteImport } from './routes/blog/multi-agent-security-identity-privilege-boundaries'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,12 +51,61 @@ const BlogDetectingPromptInjectionInProductionRoute =
     getParentRoute: () => rootRouteImport,
   } as any)
 
+const BlogAiAgentGovernanceRuntimeControlsRoute = BlogAiAgentGovernanceRuntimeControlsRouteImport.update({
+  id: '/blog/ai-agent-governance-runtime-controls',
+  path: '/blog/ai-agent-governance-runtime-controls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAiAgentSecretLeakagePreventionRoute = BlogAiAgentSecretLeakagePreventionRouteImport.update({
+  id: '/blog/ai-agent-secret-leakage-prevention',
+  path: '/blog/ai-agent-secret-leakage-prevention',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAiAgentDataLineageTaintTrackingRoute = BlogAiAgentDataLineageTaintTrackingRouteImport.update({
+  id: '/blog/ai-agent-data-lineage-taint-tracking',
+  path: '/blog/ai-agent-data-lineage-taint-tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAiAgentAuditTrailEvidenceRoute = BlogAiAgentAuditTrailEvidenceRouteImport.update({
+  id: '/blog/ai-agent-audit-trail-evidence',
+  path: '/blog/ai-agent-audit-trail-evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSecretMaskingForAiAgentsRoute = BlogSecretMaskingForAiAgentsRouteImport.update({
+  id: '/blog/secret-masking-for-ai-agents',
+  path: '/blog/secret-masking-for-ai-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogMcpServerSecurityToolPoisoningRoute = BlogMcpServerSecurityToolPoisoningRouteImport.update({
+  id: '/blog/mcp-server-security-tool-poisoning',
+  path: '/blog/mcp-server-security-tool-poisoning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAgentMemoryPoisoningRagSecurityRoute = BlogAgentMemoryPoisoningRagSecurityRouteImport.update({
+  id: '/blog/agent-memory-poisoning-rag-security',
+  path: '/blog/agent-memory-poisoning-rag-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute = BlogMultiAgentSecurityIdentityPrivilegeBoundariesRouteImport.update({
+  id: '/blog/multi-agent-security-identity-privilege-boundaries',
+  path: '/blog/multi-agent-security-identity-privilege-boundaries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs': typeof DocsRoute
   '/blog/detecting-prompt-injection-in-production': typeof BlogDetectingPromptInjectionInProductionRoute
   '/blog/why-a-cloud-guardrail-is-a-contradiction': typeof BlogWhyACloudGuardrailIsAContradictionRoute
   '/blog/': typeof BlogIndexRoute
+  '/blog/ai-agent-governance-runtime-controls': typeof BlogAiAgentGovernanceRuntimeControlsRoute
+  '/blog/ai-agent-secret-leakage-prevention': typeof BlogAiAgentSecretLeakagePreventionRoute
+  '/blog/ai-agent-data-lineage-taint-tracking': typeof BlogAiAgentDataLineageTaintTrackingRoute
+  '/blog/ai-agent-audit-trail-evidence': typeof BlogAiAgentAuditTrailEvidenceRoute
+  '/blog/secret-masking-for-ai-agents': typeof BlogSecretMaskingForAiAgentsRoute
+  '/blog/mcp-server-security-tool-poisoning': typeof BlogMcpServerSecurityToolPoisoningRoute
+  '/blog/agent-memory-poisoning-rag-security': typeof BlogAgentMemoryPoisoningRagSecurityRoute
+  '/blog/multi-agent-security-identity-privilege-boundaries': typeof BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -56,6 +113,14 @@ export interface FileRoutesByTo {
   '/blog/detecting-prompt-injection-in-production': typeof BlogDetectingPromptInjectionInProductionRoute
   '/blog/why-a-cloud-guardrail-is-a-contradiction': typeof BlogWhyACloudGuardrailIsAContradictionRoute
   '/blog': typeof BlogIndexRoute
+  '/blog/ai-agent-governance-runtime-controls': typeof BlogAiAgentGovernanceRuntimeControlsRoute
+  '/blog/ai-agent-secret-leakage-prevention': typeof BlogAiAgentSecretLeakagePreventionRoute
+  '/blog/ai-agent-data-lineage-taint-tracking': typeof BlogAiAgentDataLineageTaintTrackingRoute
+  '/blog/ai-agent-audit-trail-evidence': typeof BlogAiAgentAuditTrailEvidenceRoute
+  '/blog/secret-masking-for-ai-agents': typeof BlogSecretMaskingForAiAgentsRoute
+  '/blog/mcp-server-security-tool-poisoning': typeof BlogMcpServerSecurityToolPoisoningRoute
+  '/blog/agent-memory-poisoning-rag-security': typeof BlogAgentMemoryPoisoningRagSecurityRoute
+  '/blog/multi-agent-security-identity-privilege-boundaries': typeof BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -64,6 +129,14 @@ export interface FileRoutesById {
   '/blog/detecting-prompt-injection-in-production': typeof BlogDetectingPromptInjectionInProductionRoute
   '/blog/why-a-cloud-guardrail-is-a-contradiction': typeof BlogWhyACloudGuardrailIsAContradictionRoute
   '/blog/': typeof BlogIndexRoute
+  '/blog/ai-agent-governance-runtime-controls': typeof BlogAiAgentGovernanceRuntimeControlsRoute
+  '/blog/ai-agent-secret-leakage-prevention': typeof BlogAiAgentSecretLeakagePreventionRoute
+  '/blog/ai-agent-data-lineage-taint-tracking': typeof BlogAiAgentDataLineageTaintTrackingRoute
+  '/blog/ai-agent-audit-trail-evidence': typeof BlogAiAgentAuditTrailEvidenceRoute
+  '/blog/secret-masking-for-ai-agents': typeof BlogSecretMaskingForAiAgentsRoute
+  '/blog/mcp-server-security-tool-poisoning': typeof BlogMcpServerSecurityToolPoisoningRoute
+  '/blog/agent-memory-poisoning-rag-security': typeof BlogAgentMemoryPoisoningRagSecurityRoute
+  '/blog/multi-agent-security-identity-privilege-boundaries': typeof BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -73,6 +146,22 @@ export interface FileRouteTypes {
     | '/blog/detecting-prompt-injection-in-production'
     | '/blog/why-a-cloud-guardrail-is-a-contradiction'
     | '/blog/'
+    | '/blog/ai-agent-governance-runtime-controls'
+    | '/blog/ai-agent-secret-leakage-prevention'
+    | '/blog/ai-agent-data-lineage-taint-tracking'
+    | '/blog/ai-agent-audit-trail-evidence'
+    | '/blog/secret-masking-for-ai-agents'
+    | '/blog/mcp-server-security-tool-poisoning'
+    | '/blog/agent-memory-poisoning-rag-security'
+    | '/blog/multi-agent-security-identity-privilege-boundaries'
+    | '/blog/ai-agent-governance-runtime-controls'
+    | '/blog/ai-agent-secret-leakage-prevention'
+    | '/blog/ai-agent-data-lineage-taint-tracking'
+    | '/blog/ai-agent-audit-trail-evidence'
+    | '/blog/secret-masking-for-ai-agents'
+    | '/blog/mcp-server-security-tool-poisoning'
+    | '/blog/agent-memory-poisoning-rag-security'
+    | '/blog/multi-agent-security-identity-privilege-boundaries'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -80,6 +169,14 @@ export interface FileRouteTypes {
     | '/blog/detecting-prompt-injection-in-production'
     | '/blog/why-a-cloud-guardrail-is-a-contradiction'
     | '/blog'
+    | '/blog/ai-agent-governance-runtime-controls'
+    | '/blog/ai-agent-secret-leakage-prevention'
+    | '/blog/ai-agent-data-lineage-taint-tracking'
+    | '/blog/ai-agent-audit-trail-evidence'
+    | '/blog/secret-masking-for-ai-agents'
+    | '/blog/mcp-server-security-tool-poisoning'
+    | '/blog/agent-memory-poisoning-rag-security'
+    | '/blog/multi-agent-security-identity-privilege-boundaries'
   id:
     | '__root__'
     | '/'
@@ -95,6 +192,14 @@ export interface RootRouteChildren {
   BlogDetectingPromptInjectionInProductionRoute: typeof BlogDetectingPromptInjectionInProductionRoute
   BlogWhyACloudGuardrailIsAContradictionRoute: typeof BlogWhyACloudGuardrailIsAContradictionRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  BlogAiAgentGovernanceRuntimeControlsRoute: typeof BlogAiAgentGovernanceRuntimeControlsRoute
+  BlogAiAgentSecretLeakagePreventionRoute: typeof BlogAiAgentSecretLeakagePreventionRoute
+  BlogAiAgentDataLineageTaintTrackingRoute: typeof BlogAiAgentDataLineageTaintTrackingRoute
+  BlogAiAgentAuditTrailEvidenceRoute: typeof BlogAiAgentAuditTrailEvidenceRoute
+  BlogSecretMaskingForAiAgentsRoute: typeof BlogSecretMaskingForAiAgentsRoute
+  BlogMcpServerSecurityToolPoisoningRoute: typeof BlogMcpServerSecurityToolPoisoningRoute
+  BlogAgentMemoryPoisoningRagSecurityRoute: typeof BlogAgentMemoryPoisoningRagSecurityRoute
+  BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute: typeof BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -134,6 +239,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDetectingPromptInjectionInProductionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/ai-agent-governance-runtime-controls': {
+      id: '/blog/ai-agent-governance-runtime-controls'
+      path: '/blog/ai-agent-governance-runtime-controls'
+      fullPath: '/blog/ai-agent-governance-runtime-controls'
+      preLoaderRoute: typeof BlogAiAgentGovernanceRuntimeControlsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ai-agent-secret-leakage-prevention': {
+      id: '/blog/ai-agent-secret-leakage-prevention'
+      path: '/blog/ai-agent-secret-leakage-prevention'
+      fullPath: '/blog/ai-agent-secret-leakage-prevention'
+      preLoaderRoute: typeof BlogAiAgentSecretLeakagePreventionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ai-agent-data-lineage-taint-tracking': {
+      id: '/blog/ai-agent-data-lineage-taint-tracking'
+      path: '/blog/ai-agent-data-lineage-taint-tracking'
+      fullPath: '/blog/ai-agent-data-lineage-taint-tracking'
+      preLoaderRoute: typeof BlogAiAgentDataLineageTaintTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ai-agent-audit-trail-evidence': {
+      id: '/blog/ai-agent-audit-trail-evidence'
+      path: '/blog/ai-agent-audit-trail-evidence'
+      fullPath: '/blog/ai-agent-audit-trail-evidence'
+      preLoaderRoute: typeof BlogAiAgentAuditTrailEvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/secret-masking-for-ai-agents': {
+      id: '/blog/secret-masking-for-ai-agents'
+      path: '/blog/secret-masking-for-ai-agents'
+      fullPath: '/blog/secret-masking-for-ai-agents'
+      preLoaderRoute: typeof BlogSecretMaskingForAiAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/mcp-server-security-tool-poisoning': {
+      id: '/blog/mcp-server-security-tool-poisoning'
+      path: '/blog/mcp-server-security-tool-poisoning'
+      fullPath: '/blog/mcp-server-security-tool-poisoning'
+      preLoaderRoute: typeof BlogMcpServerSecurityToolPoisoningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/agent-memory-poisoning-rag-security': {
+      id: '/blog/agent-memory-poisoning-rag-security'
+      path: '/blog/agent-memory-poisoning-rag-security'
+      fullPath: '/blog/agent-memory-poisoning-rag-security'
+      preLoaderRoute: typeof BlogAgentMemoryPoisoningRagSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/multi-agent-security-identity-privilege-boundaries': {
+      id: '/blog/multi-agent-security-identity-privilege-boundaries'
+      path: '/blog/multi-agent-security-identity-privilege-boundaries'
+      fullPath: '/blog/multi-agent-security-identity-privilege-boundaries'
+      preLoaderRoute: typeof BlogMultiAgentSecurityIdentityPrivilegeBoundariesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -145,6 +306,14 @@ const rootRouteChildren: RootRouteChildren = {
   BlogWhyACloudGuardrailIsAContradictionRoute:
     BlogWhyACloudGuardrailIsAContradictionRoute,
   BlogIndexRoute: BlogIndexRoute,
+  BlogAiAgentGovernanceRuntimeControlsRoute: BlogAiAgentGovernanceRuntimeControlsRoute,
+  BlogAiAgentSecretLeakagePreventionRoute: BlogAiAgentSecretLeakagePreventionRoute,
+  BlogAiAgentDataLineageTaintTrackingRoute: BlogAiAgentDataLineageTaintTrackingRoute,
+  BlogAiAgentAuditTrailEvidenceRoute: BlogAiAgentAuditTrailEvidenceRoute,
+  BlogSecretMaskingForAiAgentsRoute: BlogSecretMaskingForAiAgentsRoute,
+  BlogMcpServerSecurityToolPoisoningRoute: BlogMcpServerSecurityToolPoisoningRoute,
+  BlogAgentMemoryPoisoningRagSecurityRoute: BlogAgentMemoryPoisoningRagSecurityRoute,
+  BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute: BlogMultiAgentSecurityIdentityPrivilegeBoundariesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
