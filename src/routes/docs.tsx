@@ -561,7 +561,9 @@ function Docs() {
             ))}
           </nav>
 
-          {sections.map((s) => (
+          {visibleSections.length === 0 && <p className="mt-10 border border-line-black p-6 text-sm text-paper/65">No section matches this search. Try agent, MCP or install.</p>}
+
+          {visibleSections.map((s) => (
             <section key={s.id} id={s.id} className="mt-16 scroll-mt-28">
               <div className="flex items-baseline justify-between gap-4 border-b border-line-black pb-3">
                 <h2 className="text-2xl">{s.title}</h2>
