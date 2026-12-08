@@ -1,55 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://www.cerbereag.site/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/" />
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/fr</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/" />
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/es</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/" />
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/zh</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/" />
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/docs</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/blog</loc>
-    <lastmod>2026-10-31</lastmod>
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/blog/why-a-cloud-guardrail-is-a-contradiction</loc>
-    <lastmod>2026-11-06</lastmod>
-  </url>
-  <url>
-    <loc>https://www.cerbereag.site/blog/detecting-prompt-injection-in-production</loc>
-    <lastmod>2026-09-26</lastmod>
-  </url>
+  <url><loc>https://www.cerbereag.site/</loc><lastmod>2026-12-08</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr"/><xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/"/></url>
+  <url><loc>https://www.cerbereag.site/fr</loc><lastmod>2026-12-08</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr"/><xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/"/></url>
+  <url><loc>https://www.cerbereag.site/es</loc><lastmod>2026-12-08</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr"/><xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/"/></url>
+  <url><loc>https://www.cerbereag.site/zh</loc><lastmod>2026-12-08</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cerbereag.site/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cerbereag.site/fr"/><xhtml:link rel="alternate" hreflang="es" href="https://www.cerbereag.site/es"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.cerbereag.site/zh"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cerbereag.site/"/></url>
+  <url><loc>https://www.cerbereag.site/docs</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.cerbereag.site/blog</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.cerbereag.site/blog/why-a-cloud-guardrail-is-a-contradiction</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://www.cerbereag.site/blog/detecting-prompt-injection-in-production</loc><lastmod>2026-09-26</lastmod></url>
+    <url><loc>https://www.cerbereag.site/blog/ai-agent-governance-runtime-controls</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/ai-agent-secret-leakage-prevention</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/ai-agent-data-lineage-taint-tracking</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/ai-agent-audit-trail-evidence</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/secret-masking-for-ai-agents</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/mcp-server-security-tool-poisoning</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/agent-memory-poisoning-rag-security</loc><lastmod>2026-12-08</lastmod></url>\n  <url><loc>https://www.cerbereag.site/blog/multi-agent-security-identity-privilege-boundaries</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
