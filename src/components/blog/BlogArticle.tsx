@@ -10,7 +10,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
     <header className="sticky top-0 z-50 border-b border-line-black bg-ink/85 backdrop-blur-md">
       <div className="wrap flex h-[68px] items-center justify-between">
         <a href="/" className="flex items-center gap-2.5 font-mono text-[17px] font-bold">
-          <img src={logo} alt="Cerbere AG logo" className="size-8 shrink-0 border border-amber/40 object-cover" />
+          <img src={logo} width={32} height={32} alt="Cerbere AG logo" className="size-8 shrink-0 border border-amber/40 object-cover" />
           <span>CERBERE<span className="text-amber">&nbsp;AG</span></span>
         </a>
         <Link to="/blog" className="font-mono text-sm text-paper/70 transition-colors hover:text-amber">← All articles</Link>

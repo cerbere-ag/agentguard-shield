@@ -15,7 +15,9 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:title", content: "AI Agent Security Engineering Blog | Cerbere AG" },
       { property: "og:description", content: "Engineering guides and security research for teams building and operating AI agents." },
       { property: "og:url", content: "https://www.cerbereag.site/blog" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
+      { name: "twitter:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://www.cerbereag.site/blog" }],
   }),
@@ -45,7 +47,7 @@ function BlogIndex() {
       <header className="sticky top-0 z-50 border-b border-line-black bg-ink/85 backdrop-blur-md">
         <div className="wrap flex h-[68px] items-center justify-between">
           <a href="/" className="flex items-center gap-2.5 font-mono text-[17px] font-bold">
-            <img src={logo} alt="Cerbere AG logo" className="size-8 shrink-0 border border-amber/40 object-cover" />
+            <img src={logo} width={32} height={32} alt="Cerbere AG logo" className="size-8 shrink-0 border border-amber/40 object-cover" />
             <span>CERBERE<span className="text-amber">&nbsp;AG</span></span>
           </a>
           <Link to="/" className="font-mono text-sm text-paper/70 transition-colors hover:text-amber">← Back to site</Link>

@@ -21,6 +21,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [
       { rel: "canonical", href: "https://www.cerbereag.site/" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "alternate", hrefLang: "en", href: "https://www.cerbereag.site/" },
       { rel: "alternate", hrefLang: "fr", href: "https://www.cerbereag.site/fr" },
       { rel: "alternate", hrefLang: "es", href: "https://www.cerbereag.site/es" },
@@ -32,7 +36,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Security and observability layer to control your AI agents in real time. Prompt injection, data exfiltration and destructive commands stopped before they execute, with full traces of every decision.",
+          "Secure AI agents at runtime with policy enforcement, secret masking, taint tracking and audit trails across MCP tools and agent workflows.",
       },
       { property: "og:title", content: "Cerbere AG | Security and observability layer for AI agents" },
       {
@@ -41,6 +45,11 @@ export const Route = createFileRoute("/")({
           "Evaluate actions routed through configured integrations, enforce security policies and keep an audit trail for AI agent activity.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.cerbereag.site/" },
+      { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
+      { name: "twitter:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "theme-color", content: "#0d1117" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
