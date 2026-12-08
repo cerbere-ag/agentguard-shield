@@ -19,7 +19,7 @@ export const Route = createFileRoute("/blog/ai-agent-governance-runtime-controls
       { property: "og:url", content: `https://www.cerbereag.site/blog/${post.slug}` },
       { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
       { name: "twitter:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: post.title },
       { name: "twitter:description", content: post.description },
     ],
