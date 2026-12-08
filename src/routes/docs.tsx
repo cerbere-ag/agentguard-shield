@@ -6,20 +6,22 @@ import logo from "@/assets/cerbere-logo.jpeg";
 export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
-      { title: "Documentation | Cerbere AG" },
+      { title: "Cerbere AG Documentation | Install SDK, MCP Gateway & Self-Host" },
       {
         name: "description",
         content:
-          "Install the Cerbere AG Python SDK or MCP server, connect an agent, and deploy the collector and dashboard on your own infrastructure.",
+          "Learn how to secure AI agents with Cerbere AG: install the Python SDK, configure MCP Gateway, enforce policies, track sensitive data, and self-host the runtime security collector.",
       },
-      { property: "og:title", content: "Documentation | Cerbere AG" },
+      { property: "og:title", content: "Cerbere AG Documentation | AI Agent Runtime Security" },
       {
         property: "og:description",
         content:
-          "Current installation, SDK, MCP and self-hosting instructions for Cerbere AG.",
+          "Developer guides for the Cerbere AG Python SDK, MCP integrations, policy enforcement, agent hooks, and self-hosted deployment.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "keywords", content: "AI agent security documentation, AI agent runtime security, Python agent security SDK, MCP gateway security, prompt injection defense, AI tool call authorization, self-hosted AI security, Cerbere AG" },
+      { name: "robots", content: "index,follow,max-image-preview:large" },
     ],
   }),
   component: Docs,
@@ -495,6 +497,9 @@ Open an issue in the product repository for SDK, collector or MCP bugs. Include 
 ];
 
 function Docs() {
+  const [search, setSearch] = useState("");
+  const visibleSections = sections.filter((section) => (section.title + " " + section.md).toLowerCase().includes(search.trim().toLowerCase()));
+  const fullGuide = ["# Cerbere AG — Developer documentation", ...sections.map((section) => section.md)].join("\n\n");
   return (
     <div className="bg-ink text-paper">
       <header className="sticky top-0 z-50 border-b border-line-black bg-ink/85 backdrop-blur-md">
@@ -510,7 +515,7 @@ function Docs() {
       <div className="wrap grid gap-12 py-16 md:py-20 lg:grid-cols-[200px_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <nav className="sticky top-28 flex flex-col gap-2.5 font-mono text-sm">
-            {sections.map((s) => (
+            {visibleSections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="text-paper/60 transition-colors hover:text-amber">{s.title}</a>
             ))}
           </nav>
@@ -531,6 +536,25 @@ function Docs() {
             </p>
           </Reveal>
 
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a href="#quickstart" className="border border-amber bg-amber px-4 py-2 font-mono text-sm text-ink hover:bg-transparent hover:text-amber">Start the quickstart →</a>
+            <CopyForLlm text={fullGuide} />
+          </div>
+          <div className="mt-10 border border-line-black bg-coal/40 p-4 md:p-5">
+            <label htmlFor="docs-search" className="block font-mono text-xs uppercase tracking-wider text-paper/55">Search the documentation</label>
+            <input id="docs-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Try: install, MCP, API key, hooks, Docker, policy…" className="mt-3 w-full border border-line-black bg-ink px-4 py-3 text-sm text-paper outline-none placeholder:text-paper/35 focus:border-amber" />
+            <p className="mt-2 text-xs text-paper/45" aria-live="polite">{visibleSections.length} of {sections.length} sections match your search.</p>
+          </div>
+          <div className="mt-8 border border-line-black bg-[#111315] p-4 md:p-6">
+            <p className="font-mono text-xs uppercase tracking-wider text-amber">How an instrumented action is evaluated</p>
+            <div className="mt-4 grid gap-2 text-center">
+              <div className="border border-white/20 p-3 text-sm text-paper">Agent proposes a tool or model action</div><div className="text-amber">↓</div>
+              <div className="grid gap-2 md:grid-cols-3"><div className="border border-amber/40 p-3 text-sm text-paper">Python SDK wrapper</div><div className="border border-amber/40 p-3 text-sm text-paper">MCP Gateway route</div><div className="border border-amber/40 p-3 text-sm text-paper">Supported native hook</div></div>
+              <div className="text-amber">↓</div><div className="border border-white/20 p-3 text-sm text-paper">Collector + policy evaluation + data/risk context</div><div className="text-amber">↓</div>
+              <div className="grid gap-2 md:grid-cols-3"><div className="border border-emerald-700/60 p-3 text-sm text-emerald-400">ALLOW</div><div className="border border-amber/50 p-3 text-sm text-amber">REQUIRE APPROVAL</div><div className="border border-red-900/70 p-3 text-sm text-red-400">BLOCK</div></div>
+            </div>
+            <p className="mt-3 text-xs leading-5 text-paper/45">This applies only to events that pass through a configured integration. Cerbere is not an operating-system sandbox.</p>
+          </div>
           <nav className="mt-8 flex gap-4 overflow-x-auto font-mono text-sm lg:hidden">
             {sections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="shrink-0 text-paper/60 transition-colors hover:text-amber">{s.title}</a>
