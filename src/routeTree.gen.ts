@@ -176,6 +176,14 @@ export interface FileRouteTypes {
     | '/blog/detecting-prompt-injection-in-production'
     | '/blog/why-a-cloud-guardrail-is-a-contradiction'
     | '/blog/'
+    | '/blog/multi-agent-security-identity-privilege-boundaries'
+    | '/blog/agent-memory-poisoning-rag-security'
+    | '/blog/mcp-server-security-tool-poisoning'
+    | '/blog/secret-masking-for-ai-agents'
+    | '/blog/ai-agent-audit-trail-evidence'
+    | '/blog/ai-agent-data-lineage-taint-tracking'
+    | '/blog/ai-agent-secret-leakage-prevention'
+    | '/blog/ai-agent-governance-runtime-controls'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
