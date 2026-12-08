@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Control your AI agents in real time. Block prompt injection, exfiltration and destructive commands before they run, and see every agent action in one audit trail.",
+          "Evaluate actions routed through configured integrations, enforce security policies and keep an audit trail for AI agent activity.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
