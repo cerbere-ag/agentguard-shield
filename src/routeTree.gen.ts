@@ -154,14 +154,7 @@ export interface FileRouteTypes {
     | '/blog/mcp-server-security-tool-poisoning'
     | '/blog/agent-memory-poisoning-rag-security'
     | '/blog/multi-agent-security-identity-privilege-boundaries'
-    | '/blog/ai-agent-governance-runtime-controls'
-    | '/blog/ai-agent-secret-leakage-prevention'
-    | '/blog/ai-agent-data-lineage-taint-tracking'
-    | '/blog/ai-agent-audit-trail-evidence'
-    | '/blog/secret-masking-for-ai-agents'
-    | '/blog/mcp-server-security-tool-poisoning'
-    | '/blog/agent-memory-poisoning-rag-security'
-    | '/blog/multi-agent-security-identity-privilege-boundaries'
+
 
   fileRoutesByTo: FileRoutesByTo
   to:
