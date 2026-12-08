@@ -1,16 +1,24 @@
 # Cerbere AG
 
-> Cerbere AG is a self-hosted runtime security and observability layer for AI agents. It evaluates actions that pass through configured integration points, applies policy decisions, tracks data context where instrumented, and records security evidence. The open-source Python SDK and policy engine are published as AgentGuard / `cerbere-ag`.
+> Cerbere AG is an open-source runtime security and observability layer for AI agents. It evaluates actions that pass through configured integration points, applies policy decisions, tracks data context where instrumented, and records security evidence. The open-source Python SDK and policy engine are published as AgentGuard / `cerbere-ag`.
 
-## Official documentation
+## Official website and language versions
 
-- [Developer documentation](https://www.cerbereag.site/docs): searchable setup and integration guide.
+- [English homepage](https://www.cerbereag.site/)
+- [French: sécurité des agents IA](https://www.cerbereag.site/fr)
+- [Spanish: seguridad de agentes de IA](https://www.cerbereag.site/es)
+- [Simplified Chinese: AI 智能体安全](https://www.cerbereag.site/zh)
+- [Developer documentation](https://www.cerbereag.site/docs)
+
+## Official source and packages
+
 - [Product repository](https://github.com/chrismsmr-celcom/cerbere-AG): SDK, collector, MCP server, examples and source.
-- [Quickstart](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/QUICKSTART.md): offline demo, SDK integration, self-hosting and MCP.
-- [Self-hosting](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/SELF_HOSTING.md): Docker Compose, configuration, HTTPS and operations.
-- [Integration coverage](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/AGENT_INTEGRATIONS.md): available, experimental, protocol-compatible and planned integrations.
-- [MCP server guide](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/README_MCP.md): tools and client configuration.
-- [Security policy](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/SECURITY.md): vulnerability reporting.
+- [PyPI package](https://pypi.org/project/cerbere-ag/)
+- [Quickstart](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/QUICKSTART.md)
+- [Self-hosting](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/SELF_HOSTING.md)
+- [Integration coverage](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/AGENT_INTEGRATIONS.md)
+- [MCP server guide](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/README_MCP.md)
+- [Security policy](https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/SECURITY.md)
 
 ## Install the Python SDK
 
