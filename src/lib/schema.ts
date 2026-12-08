@@ -16,8 +16,7 @@ export const jsonLd = {
       name: "Cerbere AG",
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
-      description:
-        "Runtime security and observability layer for AI agents: every tool call is checked, decided on and audited before it executes.",
+      description: "Open-source runtime security and observability for AI agents. Cerbere evaluates actions routed through configured integrations, enforces policy decisions and records audit evidence.",
       founder: { "@type": "Person", name: "Christopher Dikesa" },
       email: "christopher-ag@cerbereag.site",
       contactPoint: {
@@ -29,6 +28,7 @@ export const jsonLd = {
       sameAs: [
         "https://github.com/chrismsmr-celcom/cerbere-AG",
         "https://pypi.org/project/cerbere-ag/",
+        "https://x.com/CerbereAg",
       ],
     },
     {
@@ -36,7 +36,7 @@ export const jsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: "Cerbere AG",
-      inLanguage: "en",
+      inLanguage: ["en", "fr", "es", "zh-Hans"],
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
@@ -45,9 +45,10 @@ export const jsonLd = {
       name: "Cerbere AG",
       applicationCategory: "SecurityApplication",
       operatingSystem: "Web, Linux, macOS, Windows",
-      description:
-        "Intercepts AI agent tool calls and decides allow, block or human approval, with traces and a signed audit trail. Python SDK (pip install cerbere-ag) and MCP server.",
+      description: "Open-source runtime security and observability layer for AI agents. The Python SDK evaluates instrumented LLM and tool calls; the MCP Gateway evaluates calls routed through it. Decisions can allow, block or require approval according to configured policy, with traces and audit evidence.",
       url: SITE_URL,
+      downloadUrl: "https://pypi.org/project/cerbere-ag/",
+      softwareVersion: "See PyPI releases",
       license: "https://www.apache.org/licenses/LICENSE-2.0",
       publisher: { "@id": `${SITE_URL}/#organization` },
       offers: PLANS.map((p) => ({
@@ -59,8 +60,21 @@ export const jsonLd = {
         url: `${SITE_URL}/#pricing`,
       })),
     },
+    ...[
+      { path: "/", language: "en", name: "AI agent runtime security" },
+      { path: "/fr", language: "fr", name: "Sécurité des agents IA" },
+      { path: "/es", language: "es", name: "Seguridad de agentes de IA" },
+      { path: "/zh", language: "zh-Hans", name: "AI 智能体安全" },
+    ].map((page) => ({
+      "@type": "WebPage",
+      "@id": `${SITE_URL}${page.path}#webpage`,
+      url: `${SITE_URL}${page.path}`,
+      name: page.name,
+      inLanguage: page.language,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#software` },
+    })),
   ],
 };
 
-// "<" escaped so the JSON can never close the <script> tag
 export const jsonLdString = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
