@@ -20,6 +20,7 @@ export function Hero() {
           </a>
           <h1 className="mx-auto mt-8 max-w-[19ch] text-[clamp(42px,7vw,92px)] leading-[1.03] tracking-tight">Give your agents autonomy, <span className="text-brand">without giving up control.</span></h1>
           <p className="mx-auto mt-8 max-w-[62ch] text-[clamp(17px,1.5vw,20px)] text-paper/70">Cerbere AG is an open-source runtime security and observability layer for AI agents. It evaluates actions routed through configured integrations, enforces policy decisions and records audit evidence inside your infrastructure.</p>
+          <nav aria-label="Language" className="mt-4 flex justify-center gap-4 font-mono text-xs text-paper/45"><a href="/fr" className="hover:text-amber">Français</a><a href="/es" className="hover:text-amber">Español</a><a href="/zh" className="hover:text-amber">简体中文</a></nav>
         </Reveal>
         <Reveal>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
