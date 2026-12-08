@@ -13,6 +13,10 @@ export const Route = createFileRoute("/es")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.cerbereag.site/es" },
+      { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
     ],
     links: [
       { rel: "canonical", href: "https://www.cerbereag.site/es" },
