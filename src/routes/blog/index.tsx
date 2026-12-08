@@ -15,6 +15,8 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:title", content: "AI Agent Security Engineering Blog | Cerbere AG" },
       { property: "og:description", content: "Engineering guides and security research for teams building and operating AI agents." },
       { property: "og:url", content: "https://www.cerbereag.site/blog" },
+      { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
+      { name: "twitter:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://www.cerbereag.site/blog" }],
