@@ -24,6 +24,7 @@ export const Route = createFileRoute("/")({
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "alternate", hrefLang: "en", href: "https://www.cerbereag.site/" },
       { rel: "alternate", hrefLang: "fr", href: "https://www.cerbereag.site/fr" },
       { rel: "alternate", hrefLang: "es", href: "https://www.cerbereag.site/es" },
