@@ -52,7 +52,12 @@ export function Footer() {
           <div>
             <div className={headingClass}>Resources</div>
             <div className={linkColClass}>
-              <a href="/blog" className={linkClass}>Blog</a>
+              <a href="/blog" className={linkClass}>AI Agent Security Blog</a>
+              <a href="/blog/ai-agent-governance-runtime-controls" className={linkClass}>Governance & Runtime Controls</a>
+              <a href="/blog/ai-agent-secret-leakage-prevention" className={linkClass}>Secret Leakage Prevention</a>
+              <a href="/blog/ai-agent-data-lineage-taint-tracking" className={linkClass}>Data Lineage & Taint Tracking</a>
+              <a href="/blog/ai-agent-audit-trail-evidence" className={linkClass}>Audit Trail & Evidence</a>
+              <a href="/blog/secret-masking-for-ai-agents" className={linkClass}>Secret Masking</a>
               <a href="#overhead" className={linkClass}>Overhead</a>
               <a href="#benchmark" className={linkClass}>Benchmark</a>
               <a href="#research" className={linkClass}>Research</a>
