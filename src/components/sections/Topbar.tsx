@@ -25,6 +25,8 @@ export function Topbar() {
         <a href="/" className="flex items-center gap-2.5 font-mono text-[17px] font-bold">
           <img
             src={logo}
+            width={32}
+            height={32}
             alt="Cerbere AG logo"
             className="size-8 shrink-0 border border-amber/40 object-cover"
           />
