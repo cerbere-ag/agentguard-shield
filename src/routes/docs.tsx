@@ -556,7 +556,7 @@ function Docs() {
             <p className="mt-3 text-xs leading-5 text-paper/45">This applies only to events that pass through a configured integration. Cerbere is not an operating-system sandbox.</p>
           </div>
           <nav className="mt-8 flex gap-4 overflow-x-auto font-mono text-sm lg:hidden">
-            {sections.map((s) => (
+            {visibleSections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="shrink-0 text-paper/60 transition-colors hover:text-amber">{s.title}</a>
             ))}
           </nav>
