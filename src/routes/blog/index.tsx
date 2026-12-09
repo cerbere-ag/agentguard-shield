@@ -26,6 +26,13 @@ export const Route = createFileRoute("/blog/")({
 
 const existingPosts = [
   {
+    slug: "physical-ai-data-trust",
+    title: "Physical AI Has a Data Trust Problem. We're Building Lethe to Address It.",
+    dek: "Robots are only as reliable as the data used to train them. Why integrity, privacy inspection and verifiable provenance matter before training.",
+    date: "2026-12-09",
+    tag: "Physical AI",
+  },
+  {
     slug: "why-a-cloud-guardrail-is-a-contradiction",
     title: "Why a cloud guardrail is a contradiction",
     dek: "Why self-hosting matters when security controls inspect prompts, tool calls and sensitive data.",
