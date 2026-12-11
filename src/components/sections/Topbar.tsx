@@ -46,7 +46,7 @@ export function Topbar() {
         <nav className="flex items-center gap-3 sm:gap-5" aria-label="Main navigation">
           <a href="#product" className="hidden font-mono text-sm text-paper/70 transition-colors hover:text-amber md:block">Product</a>
           <a href={DOCS} className="hidden font-mono text-sm text-paper/70 transition-colors hover:text-amber sm:block">Docs</a>
-          <a href="#integrations" className="hidden font-mono text-sm text-paper/70 transition-colors hover:text-amber lg:block">Integrations</a>
+          <a href="#observability" className="hidden font-mono text-sm text-paper/70 transition-colors hover:text-amber lg:block">Observability</a>
           <a href="#benchmark" className="hidden font-mono text-sm text-paper/70 transition-colors hover:text-amber lg:block">Research</a>
           <a href="#pricing" className="hidden font-mono text-sm text-paper/70 transition-colors hover:text-amber lg:block">Pricing</a>
           <button type="button" onClick={toggleTheme} aria-label={light ? "Switch to dark mode" : "Switch to light mode"} title={light ? "Switch to dark mode" : "Switch to light mode"} className="flex size-9 items-center justify-center border border-line-black text-paper/75 transition-colors hover:border-amber hover:text-amber">
