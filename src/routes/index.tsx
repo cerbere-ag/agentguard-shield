@@ -5,18 +5,13 @@ import { BackToTop } from "@/components/BackToTop";
 import { Topbar } from "@/components/sections/Topbar";
 import { Hero } from "@/components/sections/Hero";
 import { ProductExperience } from "@/components/sections/ProductExperience";
-import { DecisionChain } from "@/components/sections/DecisionChain";
-import { SeeItWork } from "@/components/sections/SeeItWork";
+import { AgentPrompt } from "@/../public/src/components/sections/AgentPrompt";
 import { Overhead } from "@/components/sections/Overhead";
 import { Benchmark } from "@/components/sections/Benchmark";
 import { Research } from "@/components/sections/Research";
-import { AgentPrompt } from "@/../public/src/components/sections/AgentPrompt";import { Mission } from "@/components/sections/Mission";
-import { Observability } from "@/components/sections/Observability";
-import { Deployment } from "@/components/sections/Deployment";
 import { Pricing } from "@/components/sections/Pricing";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
-import { Integrations } from "@/components/Integrations";
 import { Faq } from "@/components/Faq";
 
 export const Route = createFileRoute("/")({
@@ -34,18 +29,10 @@ export const Route = createFileRoute("/")({
       { rel: "alternate", hrefLang: "x-default", href: "https://www.cerbereag.site/" },
     ],
     meta: [
-      { title: "Cerbere AG | Security and observability layer for AI agents" },
-      {
-        name: "description",
-        content:
-          "Secure AI agents at runtime with policy enforcement, secret masking, taint tracking and audit trails across MCP tools and agent workflows.",
-      },
-      { property: "og:title", content: "Cerbere AG | Security and observability layer for AI agents" },
-      {
-        property: "og:description",
-        content:
-          "Evaluate actions routed through configured integrations, enforce security policies and keep an audit trail for AI agent activity.",
-      },
+      { title: "Cerbere AG | Runtime security and observability for AI agents" },
+      { name: "description", content: "Connect AI agents through runtime security controls, observability, audit evidence and human approval workflows. Self-hosted and open source." },
+      { property: "og:title", content: "Cerbere AG | Runtime security and observability for AI agents" },
+      { property: "og:description", content: "Inspect configured agent actions, enforce policy and retain audit evidence inside infrastructure you control." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.cerbereag.site/" },
       { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
@@ -66,15 +53,9 @@ function Index() {
       <Hero />
       <ProductExperience />
       <AgentPrompt />
-      <Mission />
-      <DecisionChain />
-      <Observability />
-      <Integrations />
-      <SeeItWork />
       <Overhead />
       <Benchmark />
       <Research />
-      <Deployment />
       <Pricing />
       <Faq />
       <Contact />
