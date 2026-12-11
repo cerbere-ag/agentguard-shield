@@ -1,5 +1,5 @@
 import { useState, type PointerEvent } from "react";
-import { Activity, Bell, Check, CircleDashed, Eye, GitBranch, LockKeyhole, ShieldCheck, Webhook } from "lucide-react";
+import { Activity, Bell, Check, CircleDashed, Eye, GitBranch, LockKeyhole, ShieldCheck } from "lucide-react";
 import overview from "@/assets/cerbere-demo-overview.png";
 import alerts from "@/assets/cerbere-demo-alerts.png";
 import compliance from "@/assets/cerbere-demo-compliance.png";
