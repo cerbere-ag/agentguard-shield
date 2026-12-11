@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import "@/enterprise.css";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
 import { Topbar } from "@/components/sections/Topbar";
 import { Hero } from "@/components/sections/Hero";
+import { ProductExperience } from "@/components/sections/ProductExperience";
 import { DecisionChain } from "@/components/sections/DecisionChain";
 import { SeeItWork } from "@/components/sections/SeeItWork";
 import { Overhead } from "@/components/sections/Overhead";
@@ -62,6 +64,7 @@ function Index() {
       <ScrollProgress />
       <Topbar />
       <Hero />
+      <ProductExperience />
       <AgentPrompt />
       <Mission />
       <DecisionChain />
