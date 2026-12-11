@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { Activity, Bell, Check, CircleDashed, Eye, GitBranch, LockKeyhole, ShieldCheck, Webhook } from "lucide-react";
 import overview from "@/assets/cerbere-demo-overview.png";
 import alerts from "@/assets/cerbere-demo-alerts.png";
@@ -21,7 +21,7 @@ export function ProductExperience() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const selectedView = views.find((view) => view.id === activeView) ?? views[0];
 
-  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "touch") return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
