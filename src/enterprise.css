@@ -1,0 +1,166 @@
+/* Enterprise landing refinements and theme tokens */
+html.site-light {
+  color-scheme: light;
+  --ink: oklch(0.985 0.006 80);
+  --paper: oklch(0.22 0.012 55);
+  --cream: oklch(0.965 0.012 78);
+  --coal: oklch(0.16 0.012 55);
+  --amber: oklch(0.66 0.17 42);
+  --amber-surface: oklch(0.955 0.015 78);
+  --amber-deep: oklch(0.58 0.16 42);
+  --line-on-black: oklch(0.22 0.012 55 / 14%);
+  --line-on-cream: oklch(0.22 0.012 55 / 18%);
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: white;
+  --card-foreground: var(--paper);
+  --popover: white;
+  --popover-foreground: var(--paper);
+  --primary: var(--amber);
+  --primary-foreground: var(--coal);
+  --secondary: oklch(0.94 0.01 78);
+  --secondary-foreground: var(--paper);
+  --muted: oklch(0.94 0.01 78);
+  --muted-foreground: oklch(0.48 0.015 55);
+  --accent: oklch(0.94 0.01 78);
+  --accent-foreground: var(--paper);
+  --border: var(--line-on-black);
+  --input: var(--line-on-black);
+  --ring: var(--amber);
+}
+
+html.site-light body { background-color: var(--ink); color: var(--paper); }
+html.site-light .bg-brand.text-ink { color: var(--coal); }
+html.site-light .topbar.island .topbar-inner {
+  background: rgb(255 255 255 / 88%);
+  border-color: rgb(30 25 20 / 12%);
+  box-shadow: 0 14px 40px rgb(30 25 20 / 10%);
+}
+html.site-light .back-top { background: rgb(255 255 255 / 92%); color: var(--amber-deep); }
+html.site-light .hero-grain::after { opacity: 0.025; }
+
+.control-plane-perspective {
+  perspective: 1500px;
+  padding: 1rem 0.25rem 2rem;
+}
+.control-plane-scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  border: 1px solid var(--line-on-black);
+  border-radius: 14px;
+  background: linear-gradient(145deg, color-mix(in oklab, var(--paper) 5%, var(--ink)), var(--ink) 65%);
+  box-shadow: 0 38px 100px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 5%);
+  transform-style: preserve-3d;
+  transition: transform 220ms ease-out, border-color 220ms ease;
+  will-change: transform;
+}
+.control-plane-scene:hover { border-color: color-mix(in oklab, var(--amber) 45%, var(--line-on-black)); }
+.control-plane-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .28;
+  background-image: linear-gradient(color-mix(in oklab, var(--paper) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--paper) 7%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+.control-plane-topline, .control-plane-bottom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 15px 20px;
+  color: color-mix(in oklab, var(--paper) 48%, transparent);
+  font: 9px var(--font-mono);
+  letter-spacing: .14em;
+}
+.control-plane-topline { border-bottom: 1px solid var(--line-on-black); }
+.control-plane-bottom { border-top: 1px solid var(--line-on-black); }
+.control-plane-bottom b { color: var(--amber); font-weight: 500; }
+.control-plane-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(180px, .9fr) 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 280px;
+  padding: 34px 28px;
+  transform: translateZ(28px);
+}
+.control-plane-caption {
+  margin-bottom: 13px;
+  color: color-mix(in oklab, var(--paper) 42%, transparent);
+  font: 9px var(--font-mono);
+  letter-spacing: .13em;
+}
+.control-plane-agents, .control-plane-decisions { display: flex; flex-direction: column; gap: 9px; }
+.control-agent-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line-on-black);
+  background: color-mix(in oklab, var(--ink) 88%, var(--paper));
+  color: var(--paper);
+  text-align: left;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.control-agent-node:hover, .control-agent-node.is-active {
+  border-color: color-mix(in oklab, var(--amber) 65%, transparent);
+  background: color-mix(in oklab, var(--amber) 9%, var(--ink));
+  transform: translateX(3px);
+}
+.control-agent-node strong, .control-outcome strong { display: block; font-size: 11px; font-weight: 600; }
+.control-agent-node small, .control-outcome small { display: block; margin-top: 3px; color: color-mix(in oklab, var(--paper) 43%, transparent); font: 9px var(--font-mono); }
+.control-plane-connector { position: relative; height: 2px; background: color-mix(in oklab, var(--amber) 35%, transparent); }
+.control-plane-connector::before, .control-plane-connector::after {
+  position: absolute; top: 50%; width: 7px; height: 7px; border: 1px solid var(--amber); border-radius: 50%; background: var(--ink); content: "";
+  transform: translateY(-50%);
+}
+.control-plane-connector::before { left: -1px; }
+.control-plane-connector::after { right: -1px; }
+.control-plane-connector span { position: absolute; top: -2px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: control-flow 2.2s linear infinite; }
+.control-plane-connector span:nth-child(2) { animation-delay: .7s; }
+.control-plane-connector span:nth-child(3) { animation-delay: 1.4s; }
+@keyframes control-flow { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: calc(100% - 6px); opacity: 0; } }
+.control-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  border: 1px solid color-mix(in oklab, var(--amber) 48%, transparent);
+  background: linear-gradient(145deg, color-mix(in oklab, var(--amber) 12%, var(--ink)), var(--ink) 70%);
+  box-shadow: 0 0 50px color-mix(in oklab, var(--amber) 12%, transparent), inset 0 0 32px color-mix(in oklab, var(--amber) 6%, transparent);
+  transform: translateZ(38px);
+}
+.control-core-icon { display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid color-mix(in oklab, var(--amber) 55%, transparent); border-radius: 50%; color: var(--amber); background: color-mix(in oklab, var(--amber) 8%, var(--ink)); }
+.control-core strong { margin-top: 13px; color: var(--paper); font: 600 12px var(--font-mono); letter-spacing: .12em; }
+.control-core > small { margin-top: 5px; color: color-mix(in oklab, var(--paper) 42%, transparent); font: 8px var(--font-mono); letter-spacing: .1em; }
+.control-core-status { display: flex; align-items: center; gap: 6px; margin-top: 15px; color: color-mix(in oklab, var(--paper) 58%, transparent); font: 9px var(--font-mono); }
+.control-core-orbit { position: absolute; width: 84px; height: 84px; border: 1px solid color-mix(in oklab, var(--amber) 18%, transparent); border-radius: 50%; pointer-events: none; }
+.orbit-one { animation: orbit-pulse 4s ease-in-out infinite; }
+.orbit-two { width: 110px; height: 110px; animation: orbit-pulse 4s ease-in-out 1s infinite; }
+@keyframes orbit-pulse { 0%, 100% { transform: scale(.9); opacity: .25; } 50% { transform: scale(1.16); opacity: .7; } }
+.control-outcome { display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--line-on-black); background: color-mix(in oklab, var(--ink) 88%, var(--paper)); color: var(--paper); }
+.outcome-allow { color: var(--allow); }
+.outcome-block { color: var(--deny); }
+.outcome-mask { color: var(--amber); }
+.control-outcome span { color: var(--paper); }
+
+@media (max-width: 760px) {
+  .control-plane-content { grid-template-columns: 1fr; gap: 14px; padding: 22px 16px; }
+  .control-plane-connector { width: 2px; height: 22px; justify-self: center; }
+  .control-plane-connector::before { top: 0; left: 50%; transform: translateX(-50%); }
+  .control-plane-connector::after { top: auto; right: auto; bottom: 0; left: 50%; transform: translateX(-50%); }
+  .control-plane-connector span { top: 0; left: -2px; animation: control-flow-y 2.2s linear infinite; }
+  @keyframes control-flow-y { from { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { top: calc(100% - 6px); opacity: 0; } }
+  .control-core { min-height: 180px; }
+  .control-plane-bottom, .control-plane-topline { font-size: 8px; padding-inline: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-plane-connector span, .control-core-orbit { animation: none; }
+  .control-plane-scene { transition: none; }
+}
