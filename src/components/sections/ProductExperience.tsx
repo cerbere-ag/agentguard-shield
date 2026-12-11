@@ -110,6 +110,7 @@ export function ProductExperience() {
               <img key={selectedView.id} src={selectedView.image} alt={`Cerbere AG ${selectedView.label} product interface`} className="block h-auto w-full" loading="lazy" decoding="async" />
             </div>
             <div className="mt-4 flex flex-wrap items-start justify-between gap-3"><p className="max-w-xl text-sm leading-6 text-coal/65">{selectedView.description}</p><span className="font-mono text-[10px] uppercase tracking-wider text-coal/40">Screen {views.findIndex((view) => view.id === activeView) + 1} / {views.length}</span></div>
+            <p className="mt-4 border-t border-line-cream pt-3 text-[11px] leading-5 text-coal/45">Demo workspace · Agent names, event counts and telemetry are illustrative sample data, not customer production activity. The performance screen reports application/model response times; it is not a measurement of isolated Cerbere policy-engine overhead.</p>
           </Reveal>
         </div>
       </section>
