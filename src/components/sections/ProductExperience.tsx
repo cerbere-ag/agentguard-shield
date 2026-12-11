@@ -7,10 +7,10 @@ import performance from "@/assets/cerbere-demo-performance.png";
 import { Reveal } from "@/components/Reveal";
 
 const views = [
-  { id: "overview", label: "Overview", image: overview, description: "A live view of agent activity, policy outcomes and system health." },
-  { id: "alerts", label: "Alert routing", image: alerts, description: "Configure where security events are delivered and who gets notified." },
-  { id: "compliance", label: "Compliance", image: compliance, description: "Review the evidence and controls recorded across agent activity." },
-  { id: "performance", label: "Performance", image: performance, description: "Inspect runtime performance and the operational cost of enforcement." },
+  { id: "overview", label: "Overview", image: overview, description: "A demo workspace view of agent activity, policy outcomes and system health." },
+  { id: "alerts", label: "Alert routing", image: alerts, description: "Configure alert rules, delivery destinations and the severity levels that should reach your team." },
+  { id: "compliance", label: "Compliance", image: compliance, description: "Review security-event evidence, configured controls and audit integrity." },
+  { id: "performance", label: "Performance", image: performance, description: "Inspect application response times, model-level latency and cost reporting." },
 ] as const;
 
 const agents = ["Claude Code", "Cursor", "MCP clients"];
@@ -98,7 +98,7 @@ export function ProductExperience() {
       <section id="product" className="bg-cream py-20 text-coal md:py-28">
         <div className="wrap">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl"><span className="eyebrow">inside the product</span><h2 className="mt-3 text-[clamp(28px,4vw,44px)] leading-tight">Security controls you can actually inspect.</h2><p className="mt-4 max-w-[58ch] text-base leading-7 text-coal/65">These are product screens from Cerbere AG. Explore the dashboard, alert configuration, compliance view and performance reporting.</p></div>
+            <div className="max-w-2xl"><span className="eyebrow">inside the product</span><h2 className="mt-3 text-[clamp(28px,4vw,44px)] leading-tight">Security controls you can actually inspect.</h2><p className="mt-4 max-w-[58ch] text-base leading-7 text-coal/65">Explore the Cerbere AG demo workspace: agent activity, alert destinations, compliance evidence and performance reporting.</p></div>
             <a href="/get-started" className="inline-flex items-center gap-2 border border-line-cream px-5 py-3 font-mono text-sm transition hover:border-amber-deep hover:text-amber-deep">Explore the product <span>→</span></a>
           </Reveal>
           <Reveal className="mt-10">
