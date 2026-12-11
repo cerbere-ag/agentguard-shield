@@ -60,14 +60,18 @@ export function Research() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-10">
-          <a
-            href="/blog/detecting-prompt-injection-in-production"
-            className="inline-flex items-center gap-2 font-mono text-sm text-amber transition-colors hover:text-paper"
-          >
-            Where our benchmark fits in
-            <span aria-hidden>→</span>
-          </a>
+        <Reveal className="mt-14">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div><span className="font-mono text-[10px] uppercase tracking-[.18em] text-amber">from the field notes</span><h3 className="mt-2 text-2xl">Research and engineering notes.</h3></div>
+            <a href="/blog" className="font-mono text-xs text-amber transition-colors hover:text-paper">All articles →</a>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {[
+              { tag: "Detection", title: "Detecting prompt injection in production", href: "/blog/detecting-prompt-injection-in-production", text: "Benchmark methodology, measured results and limitations." },
+              { tag: "Governance", title: "Runtime controls for AI agent governance", href: "/blog/ai-agent-governance-runtime-controls", text: "Why permissions and execution boundaries matter for agent safety." },
+              { tag: "Audit", title: "Audit trails and evidence for AI agents", href: "/blog/ai-agent-audit-trail-evidence", text: "What to retain when you need to reconstruct an agent decision." },
+            ].map((article) => <a key={article.href} href={article.href} className="group border border-line-black bg-black/15 p-6 transition duration-300 hover:-translate-y-1 hover:border-amber/55 hover:bg-amber/5"><span className="font-mono text-[10px] uppercase tracking-wider text-amber">{article.tag}</span><h4 className="mt-4 text-lg leading-snug transition-colors group-hover:text-amber">{article.title}</h4><p className="mt-3 text-sm leading-6 text-paper/50">{article.text}</p><span className="mt-6 inline-block font-mono text-xs text-paper/50 group-hover:text-paper">Read article ↗</span></a>)}
+          </div>
         </Reveal>
       </div>
     </section>
