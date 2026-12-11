@@ -164,3 +164,108 @@ html.site-light .hero-grain::after { opacity: 0.025; }
   .control-plane-connector span, .control-core-orbit { animation: none; }
   .control-plane-scene { transition: none; }
 }
+
+
+/* Light theme: restore readable contrast across components that use dark-theme
+   opacity utilities and surfaces. Keep the dark theme unchanged. */
+html.site-light {
+  --amber: oklch(0.53 0.16 42);
+  --amber-deep: oklch(0.46 0.15 42);
+  --amber-surface: oklch(0.94 0.018 78);
+  --line-on-black: oklch(0.22 0.012 55 / 18%);
+  --line-on-cream: oklch(0.22 0.012 55 / 20%);
+}
+
+html.site-light .bg-coal {
+  background-color: oklch(0.955 0.009 78);
+}
+
+html.site-light .text-paper\/35,
+html.site-light .text-paper\/40,
+html.site-light .text-paper\/45 {
+  color: oklch(0.43 0.012 55);
+}
+
+html.site-light .text-paper\/50,
+html.site-light .text-paper\/55 {
+  color: oklch(0.40 0.012 55);
+}
+
+html.site-light .text-paper\/60,
+html.site-light .text-paper\/65,
+html.site-light .text-paper\/70 {
+  color: oklch(0.34 0.012 55);
+}
+
+html.site-light .text-paper\/75,
+html.site-light .text-paper\/80 {
+  color: oklch(0.29 0.012 55);
+}
+
+html.site-light .text-amber {
+  color: var(--amber-deep);
+}
+
+html.site-light .hover\\:text-amber:hover,
+html.site-light .group:hover .group-hover\\:text-amber {
+  color: var(--amber-deep);
+}
+
+html.site-light .bg-black\\/15,
+html.site-light .bg-black\\/20,
+html.site-light .bg-black\\/30,
+html.site-light .bg-black\\/40 {
+  background-color: color-mix(in srgb, var(--paper) 4%, var(--ink));
+}
+
+html.site-light .control-plane-caption,
+html.site-light .control-plane-topline,
+html.site-light .control-plane-bottom,
+html.site-light .control-agent-node small,
+html.site-light .control-outcome small,
+html.site-light .control-core > small,
+html.site-light .control-core-status {
+  color: oklch(0.40 0.012 55);
+}
+
+html.site-light .control-agent-node,
+html.site-light .control-outcome {
+  background: oklch(0.965 0.008 78);
+  color: var(--paper);
+}
+
+html.site-light .control-agent-node:hover,
+html.site-light .control-agent-node.is-active {
+  background: color-mix(in oklab, var(--amber) 9%, white);
+}
+
+html.site-light .control-core {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--amber) 10%, white), white 78%);
+}
+
+html.site-light .control-core-icon {
+  background: color-mix(in oklab, var(--amber) 8%, white);
+}
+
+html.site-light .topbar .text-paper\/70,
+html.site-light .topbar .text-paper\/75 {
+  color: oklch(0.28 0.012 55);
+}
+
+html.site-light .topbar:not(.island) .topbar-inner {
+  background: rgb(255 255 255 / 88%);
+  border-color: rgb(30 25 20 / 12%);
+}
+
+html.site-light .topbar a:hover,
+html.site-light .topbar button:hover {
+  color: var(--amber-deep);
+}
+
+html.site-light .hero-grain .bg-ink {
+  background-color: var(--ink);
+}
+
+html.site-light .back-top {
+  border-color: var(--line-on-black);
+}
