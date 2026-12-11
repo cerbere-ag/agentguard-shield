@@ -2,58 +2,17 @@ import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
 
 const faqs = [
-  {
-    q: "How does Cerbere AG detect prompt injections?",
-    a: "We use a 3-layer engine: ultra-fast regex patterns, a lightweight ML classifier, and an LLM judge for ambiguous cases. All of this runs in milliseconds before the prompt reaches your model.",
-  },
-  {
-    q: "Do my data leave my infrastructure?",
-    a: "No. With local or self-hosted deployment, all checks happen on your own network. No sensitive data is ever sent to third-party servers.",
-  },
-  {
-    q: "Which agent frameworks are compatible?",
-    a: "Our Python SDK integrates natively with LangGraph, CrewAI, and any agent using standard tool calls. We also support MCP for universal compatibility.",
-  },
-  {
-    q: "How do billing and observability work?",
-    a: "Every agent action generates a signed trace. You can set atomic budgets per agent and receive Slack or Gmail alerts for anomalous behavior or cost overruns.",
-  },
-  {
-    q: "Can I try it before paying?",
-    a: "Yes. The open-source version is free to self-host with no action limits. You bring your own LLM and install it in minutes. Cloud plans add hosting, the dashboard and the signed audit trail.",
-  },
-  {
-    q: "What counts as a protected action?",
-    a: "Each tool call or prompt that Cerbere AG checks and records counts as one protected action. Plans are billed per workspace, so adding agents does not change your price.",
-  },
-  {
-    q: "What if my agent goes into a loop?",
-    a: "You pay for protected actions, not for LLM calls. If a single agent passes 10,000 actions an hour, we throttle it and alert you, so usage and cost stay bounded.",
-  },
-  {
-    q: "Why bill per protected action instead of per LLM call?",
-    a: "LLM calls are our cost, not your security. Most decisions run on the warm path without a model, and the LLM only arbitrates ambiguous cases. Each plan includes a quota for those, so your bill follows your agents' activity, not our model usage.",
-  },
-  {
-    q: "Is hosting included in the cloud plans?",
-    a: "Yes. Cloud plans include hosting, the dashboard and the audit trail, so you run no infrastructure. If you prefer to run it yourself, the open-source version is free to self-host.",
-  },
-  {
-    q: "Does Cerbere AG add noticeable latency?",
-    a: "Regex and policy checks run in milliseconds. The LLM judge only fires on ambiguous cases, and you can route it to a cheaper or faster model to keep latency low.",
-  },
-  {
-    q: "Can I use Cerbere AG through MCP?",
-    a: "Yes. Cerbere AG ships an MCP server, so Claude Code, Cursor and other MCP clients can connect and get the same protection as the Python SDK.",
-  },
-  {
-    q: "What happens when an action is blocked?",
-    a: "The action never reaches your tool. Cerbere AG returns a signed decision with the reason, and it appears immediately in your audit trail and alerts.",
-  },
-  {
-    q: "How do I uninstall or turn it off?",
-    a: "Remove the SDK wrapper or MCP connection from your agent's config. Cerbere AG has no persistent hooks in your systems once it's removed.",
-  },
+  { q: "How does Cerbere connect to an agent?", a: "Use the Python SDK, the MCP server, the HTTPS API or a supported host hook. The exact coverage depends on the integration. Cerbere evaluates activity routed through those configured paths; it does not automatically intercept every process or network call on a machine." },
+  { q: "Does Cerbere support the EU AI Act?", a: "Cerbere can provide runtime event records, policy decisions and audit evidence that may support logging, human oversight and internal governance work for systems in scope. It does not certify compliance, determine a system's legal risk class or replace legal advice and a conformity assessment." },
+  { q: "Can I self-host Cerbere AG?", a: "Yes. The current Community offering is free and self-hosted. You run the deployment in infrastructure you control, bring your own model provider and manage your own operational environment." },
+  { q: "What can the dashboard help me observe?", a: "Depending on the configured integration and available telemetry, you can review agent activity, decisions, latency, token consumption, costs, alerts and audit events." },
+  { q: "Can token spikes indicate an agent loop?", a: "They can be a warning signal. Unexpected token growth may come from repeated retries, a loop, oversized context or hostile input. A spike is not proof of an attack; inspect the run trace and surrounding events." },
+  { q: "What happens when an action is blocked?", a: "The configured integration receives a deny decision with a reason. The decision is recorded for review. Your agent should stop rather than retry the same denied action in a loop." },
+  { q: "Can a human approve a sensitive action?", a: "For supported workflows, policy can route an action for human review instead of allowing it to proceed automatically. The exact approval flow depends on the integration and deployment configuration." },
+  { q: "Where do alerts go?", a: "Configure the alert destinations available in your deployment. Notifications can surface blocked actions, approval requests and configured usage or budget thresholds." },
+  { q: "Does Cerbere send every request to an LLM judge?", a: "No. The runtime path uses local policy and detection layers; optional model-assisted analysis can be used for ambiguous cases. The model provider and deployment configuration affect latency and data handling." },
+  { q: "Do you guarantee that every agent action is intercepted?", a: "No. Cerbere evaluates actions that pass through configured SDK, gateway, API or supported host integrations. Direct shell, filesystem or network activity outside those paths requires separate controls." },
+  { q: "Is there a subscription or credit card requirement?", a: "The current Community self-hosted offering is $0 and does not require a credit card. You operate the infrastructure and any model services you choose to connect." },
 ];
 
 const marqueeCss =
