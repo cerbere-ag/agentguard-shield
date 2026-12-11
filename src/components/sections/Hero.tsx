@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/Reveal";
 import { CopyableCode } from "@/components/CopyableCode";
 import { DOCS, GITHUB, MCP_INSTALL_CMD } from "@/lib/constants";
+import overview from "@/assets/cerbere-demo-overview.png";
 
 const proof = [
   { k: "Deployment", v: "Self-hosted by design" },
@@ -36,8 +37,8 @@ export function Hero() {
         <Reveal className="relative mx-auto mt-16 max-w-[1120px] text-left">
           <div className="absolute -inset-x-8 -top-8 -z-10 h-full rounded-[32px] bg-amber/10 blur-3xl" aria-hidden="true" />
           <div className="relative max-h-[380px] overflow-hidden rounded-xl border border-line-black bg-coal shadow-[0_40px_120px_rgb(0_0_0/0.65)]">
-            <div className="flex items-center gap-2 border-b border-line-black px-4 py-2.5"><span className="size-2.5 rounded-full bg-paper/20" /><span className="size-2.5 rounded-full bg-paper/20" /><span className="size-2.5 rounded-full bg-paper/20" /><span className="mx-auto rounded-sm bg-black/40 px-4 py-0.5 font-mono text-[11.5px] text-paper/45">Your local Cerbere dashboard</span></div>
-            <img src="/product/dashboard-overview.webp" width={1800} height={1125} alt="Cerbere AG dashboard showing agent decisions, blocked actions, costs and security events" fetchPriority="high" decoding="async" className="block h-auto w-[240%] max-w-none -translate-x-[16%] md:w-full md:translate-x-0" />
+            <div className="flex items-center gap-2 border-b border-line-black px-4 py-2.5"><span className="size-2.5 rounded-full bg-paper/20" /><span className="size-2.5 rounded-full bg-paper/20" /><span className="size-2.5 rounded-full bg-paper/20" /><span className="mx-auto rounded-sm bg-black/40 px-4 py-0.5 font-mono text-[11.5px] text-paper/45">Cerbere AG · Dashboard overview</span></div>
+            <img src={overview} width={1800} height={1125} alt="Cerbere AG dashboard overview showing agent activity, decisions and security events" fetchPriority="high" decoding="async" className="block h-auto w-full" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-ink to-transparent" aria-hidden="true" />
           </div>
         </Reveal>
