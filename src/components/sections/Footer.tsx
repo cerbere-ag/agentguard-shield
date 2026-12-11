@@ -34,8 +34,8 @@ export function Footer() {
           <h2 className={headingClass}>Platform</h2>
           <nav className="flex flex-col gap-3">
             <a href="#product" className={linkClass}>Product overview</a>
-            <a href="#how-it-works" className={linkClass}>How it works</a>
-            <a href="#integrations" className={linkClass}>Integrations</a>
+            <a href="#security" className={linkClass}>Runtime security</a>
+            <a href="#connection" className={linkClass}>Connections</a>
             <a href="#pricing" className={linkClass}>Pricing</a>
             <a href="/get-started" className={linkClass}>Get started</a>
             <a href="/setup" className={linkClass}>Deployment guide</a>
