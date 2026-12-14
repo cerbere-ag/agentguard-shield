@@ -7,7 +7,7 @@ const DEFAULT: Install = {
   id: "pip",
   label: "pip",
   cmd: "pip install cerbere-ag",
-  hint: "Installs the Apache 2.0 Python SDK. The full self-hosted core, including Collector and Dashboard, is free.",
+  hint: "Install Cerbere AG and secure your agent workflows.",
 };
 
 const INSTALLS: Install[] = [
@@ -93,7 +93,7 @@ export function Hero() {
           Work with the agents your team already uses.
         </h1>
         <p className="lp-hero-sub lp-up" style={{ "--d": "160ms" } as React.CSSProperties}>
-          Secure Claude Code, Cursor and OpenAI Codex with native agent hooks. Bring other MCP-compatible agents through Cerbere's gateway. Enforce runtime policies on supported actions and keep an auditable record of every decision Cerbere observes.
+          Bring runtime security, policy enforcement and full visibility to the AI agents your team relies on.
         </p>
         <div className="lp-up" style={{ "--d": "240ms" } as React.CSSProperties}>
           <a href="/get-started" className="lp-start"><span>Get started free</span><i aria-hidden="true"><ArrowRight /></i></a>
