@@ -27,7 +27,7 @@ const METHODS = [
   { name: "Python SDK", tag: "SDK", description: "Instrument Python tool and LLM calls with the AgentGuard SDK." },
 ];
 
-function AgentButton({ agent, onOpen }: { agent: (typeof AGENTS)[number]; onOpen: (name: string) => void }) {
+function AgentButton({ agent, onOpen, decorative = false }: { agent: (typeof AGENTS)[number]; onOpen: (name: string) => void; decorative?: boolean }) {
   return (
     <button
       type="button"
@@ -58,7 +58,7 @@ export function Logos() {
   const agentItems = (copy = false) => (
     <div className="lp-agent-marquee-set" aria-hidden={copy || undefined}>
       {AGENTS.map((agent) => (
-        <AgentButton key={`${copy ? "copy-" : ""}${agent.name}`} agent={agent} onOpen={setActiveAgent} />
+        <AgentButton key={`${copy ? "copy-" : ""}${agent.name}`} agent={agent} onOpen={setActiveAgent} decorative={copy} />
       ))}
       <span className="lp-agent-more"><b>+</b>And more</span>
     </div>
@@ -67,7 +67,7 @@ export function Logos() {
   return (
     <section id="agents" className="lp-logos lp-agent-ecosystem" aria-label="AI agent integrations">
       <p className="lp-agent-heading">Work with the agents your team already uses.</p>
-      <div className="lp-agent-marquee" onMouseLeave={() => undefined}>
+      <div className="lp-agent-marquee">
         <div className="lp-agent-marquee-track">
           {agentItems()}
           {agentItems(true)}
