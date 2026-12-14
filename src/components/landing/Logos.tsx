@@ -32,9 +32,8 @@ function AgentButton({ agent, onOpen, decorative = false }: { agent: (typeof AGE
     <button
       type="button"
       className="lp-agent-tile"
-      onMouseEnter={() => onOpen(agent.name)}
-      onFocus={() => onOpen(agent.name)}
-      onClick={() => onOpen(agent.name)}
+      tabIndex={decorative ? -1 : 0}
+      onClick={() => !decorative && onOpen(agent.name)}
       aria-label={`View Cerbere integration methods for ${agent.name}`}
     >
       <img src={agent.image} alt="" width={34} height={34} loading="lazy" />
