@@ -70,7 +70,7 @@ export function Footer() {
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="Cerbere AG on GitHub"><GithubIcon /></a>
           <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Cerbere AG on X"><XIcon /></a>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="Cerbere AG on LinkedIn"><LinkedinIcon /></a>
-          <a href="mailto:christopher-ag@cerbereag.site" aria-label="Email Cerbere AG"><Mail /></a>
+          <a href="mailto:hello@cerbereag.site" aria-label="Email Cerbere AG"><Mail /></a>
         </div>
       </div>
       <Rise className="lp-word" >
@@ -82,7 +82,7 @@ export function Footer() {
         <nav aria-label="Legal">
           <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">Core Apache 2.0 license</a>
           <a href={`${GITHUB}/blob/main/ee/LICENSE.md`} target="_blank" rel="noopener noreferrer">Enterprise Edition terms</a>
-          <a href="mailto:christopher-ag@cerbereag.site">Contact</a>
+          <a href="mailto:hello@cerbereag.site">Contact</a>
         </nav>
       </div>
     </footer>
