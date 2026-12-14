@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import { Rise, usePrefersReducedMotion } from "./hooks";
 
 const SHOTS = [
-  { id: "overview", tab: "Overview", src: "/product/dashboard-overview.webp", url: "app.cerbereag.site/overview", title: "Decisions, threats and cost", desc: "Every allow, block and approval across your agents in a single live view." },
-  { id: "flow", tab: "Data flow", src: "/product/dashboard-flow.webp", url: "app.cerbereag.site/data-flow", title: "Where sensitive data goes", desc: "See which classified data reaches which tools, and what was stopped on the way." },
-  { id: "trace", tab: "Traces", src: "/product/dashboard-trace.webp", url: "app.cerbereag.site/traces", title: "Replay any run", desc: "Span-level traces with latency, cost and the reason behind every blocked call." },
+  { id: "overview", tab: "Overview", src: "/product/dashboard-overview.webp", url: "self-hosted / overview", title: "Decisions, threats and cost", desc: "Inspect observed policy decisions, security events and approvals in one view." },
+  { id: "flow", tab: "Data flow", src: "/product/dashboard-flow.webp", url: "self-hosted / data-flow", title: "Where sensitive data goes", desc: "Inspect sensitive-data findings and the tool interactions captured by configured integrations." },
+  { id: "trace", tab: "Traces", src: "/product/dashboard-trace.webp", url: "self-hosted / traces", title: "Replay any run", desc: "Inspect traces, latency, cost and recorded policy decisions for observed runs." },
 ];
 
 export function Product() {
@@ -32,7 +32,7 @@ export function Product() {
       <div className="lp-z" style={{ textAlign: "center" }}>
         <Rise className="lp-head center">
           <h2 id="product-title">Enhance your workflow using powerful tools</h2>
-          <p>Monitor agent actions, inspect data flow, and control permissions in real time across your entire AI infrastructure.</p>
+          <p>Monitor observed agent actions, inspect data flows, and apply policies across configured integrations.</p>
         </Rise>
 
         <Rise delay={120} className="" >
