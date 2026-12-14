@@ -1,18 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import "@/enterprise.css";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { BackToTop } from "@/components/BackToTop";
-import { Topbar } from "@/components/sections/Topbar";
-import { Hero } from "@/components/sections/Hero";
-import { ProductExperience } from "@/components/sections/ProductExperience";
-import { AgentPrompt } from "@/../public/src/components/sections/AgentPrompt";
-import { Overhead } from "@/components/sections/Overhead";
-import { Benchmark } from "@/components/sections/Benchmark";
-import { Research } from "@/components/sections/Research";
-import { Pricing } from "@/components/sections/Pricing";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
-import { Faq } from "@/components/Faq";
+import "@/landing.css";
+import { Nav } from "@/components/landing/Nav";
+import { Hero } from "@/components/landing/Hero";
+import { Logos } from "@/components/landing/Logos";
+import { Product } from "@/components/landing/Product";
+import { Flow } from "@/components/landing/Flow";
+import { Benchmark } from "@/components/landing/Benchmark";
+import { Pricing } from "@/components/landing/Pricing";
+import { Blog } from "@/components/landing/Blog";
+import { Faq } from "@/components/landing/Faq";
+import { Cta, Footer } from "@/components/landing/Closing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +35,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
       { name: "twitter:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { name: "theme-color", content: "#0d1117" },
+      { name: "theme-color", content: "#fcfcfb" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -47,20 +44,26 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="bg-ink text-paper">
-      <ScrollProgress />
-      <Topbar />
-      <Hero />
-      <ProductExperience />
-      <AgentPrompt />
-      <Overhead />
-      <Benchmark />
-      <Research />
-      <Pricing />
-      <Faq />
-      <Contact />
-      <Footer />
-      <BackToTop />
+    <div className="lp">
+      <Nav />
+      <main>
+        <div className="lp-rail">
+          <Hero />
+        </div>
+        <Logos />
+        <div className="lp-rail">
+          <Product />
+          <Flow />
+          <Benchmark />
+          <Pricing />
+          <Blog />
+          <Faq />
+          <Cta />
+        </div>
+      </main>
+      <div className="lp-rail">
+        <Footer />
+      </div>
     </div>
   );
 }
