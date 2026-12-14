@@ -90,13 +90,13 @@ export function Hero() {
           <b>New</b>Our first public prompt-injection benchmark<ArrowRight size={14} aria-hidden="true" />
         </a>
         <h1 id="hero-title" className="lp-up" style={{ "--d": "80ms" } as React.CSSProperties}>
-          The security layer your AI agents need
+          Work with the agents your team already uses.
         </h1>
         <p className="lp-hero-sub lp-up" style={{ "--d": "160ms" } as React.CSSProperties}>
-          Apply runtime policies to agent actions routed through the Python SDK, MCP server/gateway and supported integrations. Keep an auditable record of security decisions.
+          Secure Claude Code, Cursor and OpenAI Codex with native agent hooks. Bring other MCP-compatible agents through Cerbere's gateway. Enforce runtime policies on supported actions and keep an auditable record of every decision Cerbere observes.
         </p>
         <div className="lp-up" style={{ "--d": "240ms" } as React.CSSProperties}>
-          <a href="/get-started" className="lp-start"><span>Get started</span><i aria-hidden="true"><ArrowRight /></i></a>
+          <a href="/get-started" className="lp-start"><span>Get started free</span><i aria-hidden="true"><ArrowRight /></i></a>
         </div>
         <div className="lp-up" style={{ "--d": "320ms" } as React.CSSProperties}>
           <InstallSwitcher />
