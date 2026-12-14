@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
     ],
     meta: [
       { title: "Cerbere AG | Runtime security and observability for AI agents" },
-      { name: "description", content: "Runtime security and observability for AI agents: inspect configured tool calls, enforce policies and retain audit evidence. Self-hosted and source-available." },
+      { name: "description", content: "Runtime security and observability for AI agents: inspect configured tool calls, enforce policies and retain audit evidence. Open-core: Apache 2.0 SDK and MCP server, with commercial licensing for production platform components." },
       { property: "og:title", content: "Cerbere AG | Runtime security and observability for AI agents" },
       { property: "og:description", content: "Inspect observed agent actions, enforce runtime policies and retain audit evidence in infrastructure you control." },
       { property: "og:type", content: "website" },
