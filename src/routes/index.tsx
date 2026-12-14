@@ -27,9 +27,9 @@ export const Route = createFileRoute("/")({
     ],
     meta: [
       { title: "Cerbere AG | Runtime security and observability for AI agents" },
-      { name: "description", content: "Connect AI agents through runtime security controls, observability, audit evidence and human approval workflows. Self-hosted and open source." },
+      { name: "description", content: "Runtime security and observability for AI agents: inspect configured tool calls, enforce policies and retain audit evidence. Open-source Apache 2.0 core, with optional Enterprise Edition capabilities for teams." },
       { property: "og:title", content: "Cerbere AG | Runtime security and observability for AI agents" },
-      { property: "og:description", content: "Inspect configured agent actions, enforce policy and retain audit evidence inside infrastructure you control." },
+      { property: "og:description", content: "Inspect configured agent actions, enforce runtime policies and retain audit evidence in infrastructure you control." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.cerbereag.site/" },
       { property: "og:image", content: "https://www.cerbereag.site/og/detecting-prompt-injection.png" },

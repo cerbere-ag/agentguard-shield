@@ -13,7 +13,7 @@ const fromLib = (slug: string, tag: string, art: Art): Post => {
 };
 
 const POSTS: Post[] = [
-  { slug: "detecting-prompt-injection-in-production", title: "Detecting prompt injection in production: our first public benchmark", desc: "Benchmark methodology, recall, false positives and latency across detection layers.", tag: "Benchmark", meta: "Published September 2026", art: "shield" },
+  { slug: "detecting-prompt-injection-in-production", title: "Prompt injection detection: our first public benchmark", desc: "Benchmark methodology, recall, false positives and latency across detection layers.", tag: "Benchmark", meta: "Published September 2026", art: "shield" },
   { slug: "why-a-cloud-guardrail-is-a-contradiction", title: "Why a cloud guardrail is a contradiction", desc: "Why self-hosting matters when security controls inspect prompts, tool calls and sensitive data.", tag: "Architecture", meta: "Published November 2026", art: "cloud" },
   fromLib("ai-agent-data-lineage-taint-tracking", "Security", "chain"),
   { slug: "physical-ai-data-trust", title: "Physical AI has a data trust problem. We're building Lethe to address it.", desc: "Why integrity, privacy inspection and verifiable provenance matter before training robots.", tag: "Physical AI", meta: "Published December 2026", art: "robot" },

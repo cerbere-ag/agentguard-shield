@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import {
   ArrowRight, ArrowUpRight, Brain, ChevronDown, CircleAlert, EyeOff, LayoutDashboard, Menu, Network,
-  Package, Radar, ScrollText, Server, ShieldCheck, UserCheck, X, Bug,
+  Radar, ScrollText, Server, ShieldCheck, UserCheck, X, Bug,
 } from "lucide-react";
 import { DOCS, GITHUB } from "@/lib/constants";
 import { GithubIcon } from "./brand";
@@ -15,14 +15,14 @@ const MENUS: MenuDef[] = [
     id: "features",
     label: "Features",
     items: [
-      { icon: ShieldCheck, title: "Runtime policy", desc: "Allow, guard or block every tool call.", href: "#flow" },
-      { icon: Radar, title: "Sensitive data tracking", desc: "Follow secrets across agents and tools.", href: "/blog/ai-agent-data-lineage-taint-tracking" },
+      { icon: ShieldCheck, title: "Runtime policy", desc: "Evaluate configured tool calls against runtime policy.", href: "#flow" },
+      { icon: Radar, title: "Sensitive data tracking", desc: "Track sensitive data through observed tool paths.", href: "/blog/ai-agent-data-lineage-taint-tracking" },
       { icon: LayoutDashboard, title: "Observability", desc: "Decisions, traces, cost and alerts.", href: "#product" },
       { icon: UserCheck, title: "Human approval", desc: "Route risky actions to a person.", href: "/blog/ai-agent-governance-runtime-controls" },
       { icon: EyeOff, title: "Secret masking", desc: "Redact values before they spread.", href: "/blog/secret-masking-for-ai-agents" },
-      { icon: ScrollText, title: "Audit evidence", desc: "Reconstruct every decision.", href: "/blog/ai-agent-audit-trail-evidence" },
+      { icon: ScrollText, title: "Audit evidence", desc: "Review recorded decisions and execution traces.", href: "/blog/ai-agent-audit-trail-evidence" },
     ],
-    footer: { text: "Self-hosted and open source.", cta: "See pricing", href: "#pricing" },
+    footer: { text: "Self-hosted and source-available.", cta: "See pricing", href: "#pricing" },
   },
   {
     id: "security",
@@ -40,8 +40,7 @@ const MENUS: MenuDef[] = [
     label: "GitHub",
     narrow: true,
     items: [
-      { icon: GithubLike, title: "Source code", desc: "Apache 2.0 core on GitHub.", href: GITHUB, external: true },
-      { icon: Package, title: "Python package", desc: "pip install cerbere-ag", href: "https://pypi.org/project/cerbere-ag/", external: true },
+      { icon: GithubLike, title: "Source code", desc: "Apache 2.0 core and Enterprise Edition terms.", href: GITHUB, external: true },
       { icon: CircleAlert, title: "Report an issue", desc: "Bugs and feature requests.", href: `${GITHUB}/issues`, external: true },
     ],
   },

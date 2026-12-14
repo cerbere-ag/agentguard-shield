@@ -7,7 +7,7 @@ const DEFAULT: Install = {
   id: "pip",
   label: "pip",
   cmd: "pip install cerbere-ag",
-  hint: "Installs the Python SDK. The collector and dashboard are self-hosted separately.",
+  hint: "Installs the Apache 2.0 Python SDK. The full self-hosted core, including Collector and Dashboard, is free.",
 };
 
 const INSTALLS: Install[] = [
@@ -93,7 +93,7 @@ export function Hero() {
           The security layer your AI agents need
         </h1>
         <p className="lp-hero-sub lp-up" style={{ "--d": "160ms" } as React.CSSProperties}>
-          Monitor, control, and secure every autonomous action across your AI coding and CLI agents in real time.
+          Apply runtime policies to agent actions routed through the Python SDK, MCP server/gateway and supported integrations. Keep an auditable record of security decisions.
         </p>
         <div className="lp-up" style={{ "--d": "240ms" } as React.CSSProperties}>
           <a href="/get-started" className="lp-start"><span>Get started</span><i aria-hidden="true"><ArrowRight /></i></a>

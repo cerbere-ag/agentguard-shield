@@ -1,67 +1,57 @@
-import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Rise } from "./hooks";
 
-type Plan = {
-  id: string; name: string; tagline: string; monthly: number | null; yearly: number | null; cta: string; href: string; style: "brand" | "dark" | "soft"; fine: string; features: string[]; popular?: boolean;
-};
-
-const PLANS: Plan[] = [
-  {
-    id: "free", name: "Free Plan", tagline: "Get started with autonomous agent guardrails", monthly: 0, yearly: 0,
-    cta: "Get Started For Free", href: "/get-started", style: "brand", fine: "No credit card required",
-    features: ["Open-source, self-hosted deployment", "Real-time agent monitoring", "Runtime policy enforcement", "Agent and MCP integrations", "Local CLI & community support", "Standard event logging & traces"],
-  },
-  {
-    id: "pro", name: "Pro Plan", tagline: "Advanced protection for active teams", monthly: 49, yearly: 39,
-    cta: "Start Free Trial", href: "/get-started", style: "dark", fine: "14-day free trial", popular: true,
-    features: ["Everything in Free included", "Unlimited AI agents & runs", "Real-time sensitive data redaction", "Custom taint tracking & blocking rules", "Webhook & Slack alerts", "Priority developer support", "30-day security log history"],
-  },
-  {
-    id: "ent", name: "Enterprise Plan", tagline: "Mission-critical security & compliance", monthly: null, yearly: null,
-    cta: "Contact Sales", href: "mailto:christopher-ag@cerbereag.site?subject=Cerbere-AG%20Enterprise", style: "soft", fine: "Custom volume & SLA",
-    features: ["Everything in Pro included", "Dedicated self-hosted & on-prem deployment", "Custom SLA & enterprise-grade compliance", "SSO / SAML & RBAC access control", "Custom agent framework integrations", "Dedicated security engineer support", "Unlimited log retention & audit trails"],
-  },
-];
+const CONTACT = "mailto:hello@cerbereag.site?subject=Cerbere%20AG%20Enterprise";
 
 export function Pricing() {
-  const [yearly, setYearly] = useState(false);
   return (
     <section id="pricing" className="lp-sec lp-pad" aria-labelledby="pricing-title">
       <div className="lp-dots" aria-hidden="true" />
       <div className="lp-z" style={{ textAlign: "center" }}>
         <Rise className="lp-head center">
-          <h2 id="pricing-title">Smart pricing that grows with your team</h2>
-          <p>Choose a plan that adapts to your needs, helping you secure and scale autonomous AI agents effortlessly.</p>
-        </Rise>
-        <Rise delay={100}>
-          <div style={{ marginTop: 28 }}>
-            <div className="lp-toggle" role="group" aria-label="Billing period">
-              <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
-              <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly<em>-20%</em></button>
-            </div>
-          </div>
+          <h2 id="pricing-title">The core is free. Enterprise adds more.</h2>
+          <p>Get the complete self-hosted security core at $0. Contact our team for enterprise capabilities and support.</p>
         </Rise>
 
         <div className="lp-plans">
-          {PLANS.map((p, n) => {
-            const price = p.monthly === null ? null : yearly ? p.yearly : p.monthly;
-            return (
-              <Rise as="article" key={p.id} delay={n * 90} className={`lp-plan ${p.popular ? "pop" : ""} ${p.id}`}>
-                {p.popular && <span className="tagp">Most popular</span>}
-                <h3>{p.name}</h3>
-                <p>{p.tagline}</p>
-                <div className="lp-price" aria-live="polite">
-                  {price === null ? <span className="n">Custom</span> : <><span className="n" key={`${p.id}${yearly}`}>${price}</span><small>/ month</small></>}
-                </div>
-                <a href={p.href} className={`lp-btn ${p.style}`}>{p.cta} <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
-                <p className="fine">{p.id === "pro" && yearly ? "Billed yearly · 14-day free trial" : p.fine}</p>
-                <ul>
-                  {p.features.map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
-                </ul>
-              </Rise>
-            );
-          })}
+          <Rise as="article" className="lp-plan free">
+            <h3>Community</h3>
+            <p>The complete Cerbere core for developers and organizations.</p>
+            <div className="lp-price"><span className="n">$0</span><small> / no subscription</small></div>
+            <a href="/get-started" className="lp-btn brand">Get started for free <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
+            <p className="fine">No license key or payment required.</p>
+            <ul>
+              {[
+                "Complete self-hosted Collector and Dashboard",
+                "Python SDK and MCP server/gateway",
+                "All core detection layers and runtime policies",
+                "Human approvals, audit log, API keys and alerts",
+                "Unlimited agents, users and revenue",
+                "Apache 2.0 for commercial and non-commercial use"
+              ].map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
+            </ul>
+            <p className="lp-note">Core security remains available without an Enterprise license key.</p>
+            <p className="lp-note"><a href="https://github.com/christopherdikesa/cerbere-AG/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 core license</a></p>
+          </Rise>
+
+          <Rise as="article" delay={100} className="lp-plan ent">
+            <h3>Enterprise</h3>
+            <p>For organizations that need company-level controls and support.</p>
+            <div className="lp-price"><span className="n">Custom</span></div>
+            <a href={CONTACT} className="lp-btn soft">PARLER AVEC L'ÉQUIPE <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
+            <p className="fine">Enterprise subscription · Custom terms.</p>
+            <ul>
+              {[
+                "Company SSO (OIDC)",
+                "Compliance report (PDF)",
+                "Enterprise Edition features with a signed license key",
+                "Support and contractual terms",
+                "Discuss your deployment and security requirements"
+              ].map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
+            </ul>
+            <p className="lp-note">Only currently available Enterprise Edition capabilities are listed.</p>
+            <p className="lp-note"><a href="https://github.com/christopherdikesa/cerbere-AG/blob/main/ee/LICENSE.md" target="_blank" rel="noopener noreferrer">Enterprise Edition terms</a> · <a href="https://github.com/christopherdikesa/cerbere-AG/blob/main/docs/LICENSING.md" target="_blank" rel="noopener noreferrer">Plans and licensing</a></p>
+          </Rise>
         </div>
       </div>
     </section>

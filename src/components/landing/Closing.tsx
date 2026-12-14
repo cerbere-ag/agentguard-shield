@@ -45,7 +45,7 @@ export function Cta() {
         <div className="lp-cta" onPointerMove={move} onPointerLeave={reset}>
           <div className="lp-cta-art" ref={art} style={{ transform: "scale(1.04)" }}><Landscape /></div>
           <div>
-            <h2 id="cta-title">Tracks sensitive data across AI agents and blocks unauthorized attempts to leave your infrastructure.</h2>
+            <h2 id="cta-title">Track sensitive data in instrumented agent workflows. Apply policy to observed tool calls and retain decision traces.</h2>
             <a href="/get-started" className="lp-btn dark sm">Get Started <ArrowRight size={15} className="arr" /></a>
           </div>
         </div>
@@ -80,7 +80,8 @@ export function Footer() {
       <div className="lp-foot-bot">
         <span>© {new Date().getFullYear()} Cerbere-AG</span>
         <nav aria-label="Legal">
-          <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">License</a>
+          <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">Core Apache 2.0 license</a>
+          <a href={`${GITHUB}/blob/main/ee/LICENSE.md`} target="_blank" rel="noopener noreferrer">Enterprise Edition terms</a>
           <a href="mailto:christopher-ag@cerbereag.site">Contact</a>
         </nav>
       </div>

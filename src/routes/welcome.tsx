@@ -15,7 +15,7 @@ function Welcome() {
         <p className="mt-6 max-w-xl text-lg leading-8 text-paper/65">Cerbere AG runs in your own infrastructure. Your agent activity, policies and audit data remain under your control. No hosted Cerbere account is required.</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href="/setup" className="rounded-sm bg-brand px-6 py-3 font-mono text-sm text-ink transition hover:brightness-110">View deployment steps →</a>
-          <a href="https://github.com/chrismsmr-celcom/cerbere-AG" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-line-black px-6 py-3 font-mono text-sm transition hover:border-brand hover:text-brand">Open GitHub</a>
+          <a href="https://github.com/christopherdikesa/cerbere-AG" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-line-black px-6 py-3 font-mono text-sm transition hover:border-brand hover:text-brand">Open GitHub</a>
         </div>
       </div>
     </main>
