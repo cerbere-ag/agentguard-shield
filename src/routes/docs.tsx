@@ -27,7 +27,7 @@ export const Route = createFileRoute("/docs")({
   component: Docs,
 });
 
-const PRODUCT_REPO = "https://github.com/cerbere-ag/cerbere-AG-v2";
+const PRODUCT_REPO = "https://github.com/christopherdikesa/cerbere-AG";
 const APP = "https://app.cerbereag.site";
 const PUBLIC_MCP = "https://cerbere-ag-mcp.onrender.com/mcp";
 
