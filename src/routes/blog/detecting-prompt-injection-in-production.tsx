@@ -8,16 +8,16 @@ export const Route = createFileRoute("/blog/detecting-prompt-injection-in-produc
     meta: [
       {
         title:
-          "Detecting prompt injection in production: our first public benchmark | Cerbere AG",
+          "Prompt injection detection: our first public benchmark | Cerbere AG",
       },
       {
         name: "description",
         content:
-          "91.5% recall at sub-millisecond latency from regex alone, 98.1% with a ML layer added — and the false positives that come with it. Full methodology, mapped to the OWASP Top 10 for LLM Applications.",
+          "91.5% recall with regex-only detection; 98.1% with ML at a higher false-positive and latency cost. Full methodology, mapped to the OWASP Top 10 for LLM Applications.",
       },
       {
         property: "og:title",
-        content: "Detecting prompt injection in production: our first public benchmark",
+        content: "Prompt injection detection: our first public benchmark: our first public benchmark",
       },
       { property: "og:type", content: "article" },
       {
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/blog/detecting-prompt-injection-in-produc
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Detecting prompt injection in production",
+        content: "Prompt injection detection: our first public benchmark",
       },
       {
         name: "twitter:description",
