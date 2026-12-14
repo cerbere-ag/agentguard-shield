@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import {
   ArrowRight, ArrowUpRight, Brain, ChevronDown, CircleAlert, EyeOff, LayoutDashboard, Menu, Network,
-  Package, Radar, ScrollText, Server, ShieldCheck, UserCheck, X, Bug,
+  Radar, ScrollText, Server, ShieldCheck, UserCheck, X, Bug,
 } from "lucide-react";
 import { DOCS, GITHUB } from "@/lib/constants";
 import { GithubIcon } from "./brand";
