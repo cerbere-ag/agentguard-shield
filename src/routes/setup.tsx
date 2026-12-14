@@ -15,7 +15,7 @@ export const Route = createFileRoute("/setup")({
 });
 
 const cloneCommand =
-  "git clone https://github.com/chrismsmr-celcom/cerbere-AG.git\ncd cerbere-AG";
+  "git clone https://github.com/christopherdikesa/cerbere-AG.git\ncd cerbere-AG";
 
 const startCommand =
   "docker compose up -d --build\ndocker compose exec collector python -m collector.cli create-admin --email you@company.com";
@@ -48,6 +48,9 @@ function Setup() {
           Install Cerbere AG on Windows, macOS or Linux. The collector,
           dashboard, PostgreSQL and Redis run in Docker on infrastructure you
           control. Follow the instructions for your operating system below.
+        </p>
+        <p className="mt-4 max-w-2xl border-l-2 border-brand pl-4 text-sm leading-6 text-paper/65">
+          The complete Community core — SDK, MCP server/gateway, Collector and Dashboard — is Apache 2.0 and free to self-host, including commercial use. Company SSO and compliance reports are Enterprise Edition features available with a Team or Enterprise subscription.
         </p>
 
         <section className="mt-12 border border-line-black bg-black/20 p-6 md:p-8">
@@ -197,7 +200,7 @@ function Setup() {
 
         <section className="mt-8 grid gap-4 md:grid-cols-2">
           <a
-            href="https://github.com/chrismsmr-celcom/cerbere-AG"
+            href="https://github.com/christopherdikesa/cerbere-AG"
             target="_blank"
             rel="noopener noreferrer"
             className="border border-line-black p-6 transition hover:border-brand"
@@ -209,7 +212,7 @@ function Setup() {
             </p>
           </a>
           <a
-            href="https://github.com/chrismsmr-celcom/cerbere-AG/blob/main/docs/SELF_HOSTING.md"
+            href="https://github.com/christopherdikesa/cerbere-AG/blob/main/docs/SELF_HOSTING.md"
             target="_blank"
             rel="noopener noreferrer"
             className="border border-line-black p-6 transition hover:border-brand"
