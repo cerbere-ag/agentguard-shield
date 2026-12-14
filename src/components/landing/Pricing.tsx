@@ -45,7 +45,7 @@ export function Pricing() {
                 "Commercial license for the Collector and Dashboard",
                 "Production and self-hosted deployment rights",
                 "Licensing for multi-tenant platform features",
-                "Hosted, managed-service and product-integration use cases",
+                "Hosted or managed use of platform components; commercial product embedding",
                 "Deployment, support and service scope discussed with our team"
               ].map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
             </ul>
