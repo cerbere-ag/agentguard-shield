@@ -80,8 +80,8 @@ export function Footer() {
       <div className="lp-foot-bot">
         <span>© {new Date().getFullYear()} Cerbere-AG</span>
         <nav aria-label="Legal">
-          <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">SDK &amp; MCP license</a>
-          <a href={`${GITHUB}/blob/main/LICENSE-COMMERCIAL.md`} target="_blank" rel="noopener noreferrer">Commercial terms</a>
+          <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">Core Apache 2.0 license</a>
+          <a href={`${GITHUB}/blob/main/ee/LICENSE.md`} target="_blank" rel="noopener noreferrer">Enterprise Edition terms</a>
           <a href="mailto:christopher-ag@cerbereag.site">Contact</a>
         </nav>
       </div>
