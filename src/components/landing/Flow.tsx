@@ -58,7 +58,7 @@ export function Flow() {
       <div className="lp-z">
         <Rise className="lp-head">
           <h2 id="flow-title">Configured actions,<br />checked first.</h2>
-          <p>Evaluate tool calls routed through the Python SDK, MCP gateway and configured integrations before execution.</p>
+          <p>Evaluate tool calls routed through the Python SDK, MCP server and configured integrations before execution.</p>
         </Rise>
 
         <Rise delay={100} className="lp-chips">
