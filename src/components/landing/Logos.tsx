@@ -116,12 +116,12 @@ export function Logos() {
         .lp-agent-modal-close { position: absolute; top: 14px; right: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #f2f2f3 !important; color: var(--ink); font-size: 24px !important; line-height: 1; }
         .lp-agent-modal-kicker { color: var(--brand-ink); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
         .lp-agent-modal h2 { margin: 10px 38px 0 0; color: var(--ink); font-size: clamp(25px, 5vw, 32px); line-height: 1.1; }
-        .lp-agent-modal-intro { margin-top: 10px !important; color: var(--muted); font-size: 14px; }
+        .lp-agent-modal-intro { margin-top: 10px !important; margin-bottom: 0 !important; color: var(--muted); font-size: 14px; }
         .lp-agent-methods { display: grid; gap: 9px; margin-top: 22px; }
         .lp-agent-method { display: flex; align-items: flex-start; gap: 13px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fcfcfb; }
         .lp-agent-method-tag { display: grid; place-items: center; flex: none; min-width: 48px; height: 34px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-ink); font-family: var(--mono); font-size: 11px; font-weight: 700; }
         .lp-agent-method h3 { color: var(--ink); font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
-        .lp-agent-method p { margin-top: 3px !important; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+        .lp-agent-method p { margin-top: 3px !important; margin-bottom: 0 !important; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
         .lp-agent-modal-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; color: var(--brand-ink) !important; font-size: 13px; font-weight: 650; text-decoration: underline !important; text-underline-offset: 3px; }
         @keyframes lp-agent-fade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes lp-agent-rise { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
