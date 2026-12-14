@@ -7,7 +7,7 @@ const DEFAULT: Install = {
   id: "pip",
   label: "pip",
   cmd: "pip install cerbere-ag",
-  hint: "Installs the Apache 2.0 Python SDK. The Collector and Dashboard require separate deployment; production use requires a commercial license.",
+  hint: "Installs the Apache 2.0 Python SDK. The full self-hosted core, including Collector and Dashboard, is free.",
 };
 
 const INSTALLS: Install[] = [
