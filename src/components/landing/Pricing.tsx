@@ -30,7 +30,7 @@ export function Pricing() {
                 "Community contributions"
               ].map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
             </ul>
-            <p className="lp-note">Commercial use is not included in the Free offer. See the license terms.</p>
+            <p className="lp-note">Commercial use is not included in the Free offer. Read the <a href="https://github.com/cerbere-ag/cerbere-ag/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">license terms</a>.</p>
           </Rise>
 
           <Rise as="article" delay={100} className="lp-plan ent">
