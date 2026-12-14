@@ -39,7 +39,7 @@ export function Pricing() {
             <p>For organizations that need company-level controls and support.</p>
             <div className="lp-price"><span className="n">Custom</span></div>
             <a href={CONTACT} className="lp-btn soft">PARLER AVEC L'ÉQUIPE <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
-            <p className="fine">Team and Enterprise licensing.</p>
+            <p className="fine">Enterprise subscription · Custom terms.</p>
             <ul>
               {[
                 "Company SSO (OIDC)",
