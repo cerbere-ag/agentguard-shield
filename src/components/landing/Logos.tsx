@@ -1,6 +1,7 @@
 const INTEGRATIONS = [
   "Python SDK",
   "MCP Server",
+  "MCP Gateway",
   "HTTPS API",
   "LangChain",
   "CrewAI",
