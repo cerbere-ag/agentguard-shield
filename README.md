@@ -2,14 +2,15 @@ README.md (nettoyé, sans secrets)
 
 # AgentGuard Shield
 
-Landing page and marketing site for **Cerbere AG**, runtime security and observability for AI agents.
+Landing page and marketing site for Cerbere AG, an open-core runtime security and observability platform for AI agents.
 
-Cerbere AG sits between your AI agents and the actions they take: prompt injection, data exfiltration and destructive commands are stopped before they execute, and every decision is traced in a searchable audit trail.
+Cerbere AG evaluates actions routed through configured integrations, applies runtime policies and records decisions. Coverage depends on the integration path; it does not automatically control activity that bypasses those integrations.
 
-- Site: https://app.cerbereag.site
+- Site: https://www.cerbereag.site
 - Dashboard: https://app.cerbereag.site/login
 - Docs: `/docs` route of this site
-- Product repo: https://github.com/chrismsmr-celcom/agentguard
+- Product repo: https://github.com/cerbere-ag/cerbere-AG-v2
+- License model: Python SDK and MCP server under Apache 2.0; Collector, Dashboard and multi-tenant production use require a commercial license.
 
 ## Quickstart (product, not this site)
 
