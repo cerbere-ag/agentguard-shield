@@ -371,7 +371,7 @@ html:has(.lp) body { background: #fcfcfb; }
 .lp-toggle button[aria-pressed="true"] { background: #161618; color: #fff; }
 .lp-toggle em { font-style: normal; font-size: 11.5px; padding: 2px 7px; border-radius: 99px; background: var(--brand-soft); color: var(--brand-ink); }
 .lp-plans { display: grid; gap: 16px; margin-top: 32px; text-align: left; }
-@media (min-width: 900px) { .lp-plans { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .lp-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lp-plan { position: relative; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--line); background: #fff; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
 .lp-plan:hover { transform: translateY(-5px); box-shadow: 0 30px 60px -30px rgb(15 15 17 / 30%); }
 .lp-plan.pop { border-color: #161618; box-shadow: 0 24px 60px -34px rgb(15 15 17 / 40%); }
