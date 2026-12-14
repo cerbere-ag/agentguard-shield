@@ -9,8 +9,8 @@ Cerbere AG evaluates actions routed through configured integrations, applies run
 - Site: https://www.cerbereag.site
 - Dashboard: https://app.cerbereag.site/login
 - Docs: `/docs` route of this site
-- Product repo: https://github.com/cerbere-ag/cerbere-AG-v2
-- License model: Python SDK and MCP server under Apache 2.0; Collector, Dashboard and multi-tenant production use require a commercial license.
+- Product repo: https://github.com/christopherdikesa/cerbere-AG
+- License model: SDK, MCP server/gateway, Collector and Dashboard are Apache 2.0. Enterprise Edition features in `ee/` are source-available and require a Team or Enterprise subscription for production use.
 
 ## Quickstart (product, not this site)
 
