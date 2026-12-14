@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Rise } from "./hooks";
 
-const CONTACT = "mailto:contact@cerbereag.site?subject=Cerbere%20AG%20Enterprise%20Licensing";
+const CONTACT = "mailto:hello@cerbereag.site?subject=Cerbere%20AG%20Enterprise";
 
 export function Pricing() {
   return (
@@ -9,47 +9,48 @@ export function Pricing() {
       <div className="lp-dots" aria-hidden="true" />
       <div className="lp-z" style={{ textAlign: "center" }}>
         <Rise className="lp-head center">
-          <h2 id="pricing-title">Start free. License production.</h2>
-          <p>Use the Apache 2.0 SDK and MCP server at $0. Talk to our team to license the production platform.</p>
+          <h2 id="pricing-title">The core is free. Enterprise adds more.</h2>
+          <p>Get the complete self-hosted security core at $0. Contact our team for enterprise capabilities and support.</p>
         </Rise>
 
         <div className="lp-plans">
           <Rise as="article" className="lp-plan free">
-            <h3>Free</h3>
-            <p>For developers building and evaluating with Cerbere.</p>
-            <div className="lp-price"><span className="n">$0</span><small> / always</small></div>
+            <h3>Community</h3>
+            <p>The complete Cerbere core for developers and organizations.</p>
+            <div className="lp-price"><span className="n">$0</span><small> / no subscription</small></div>
             <a href="/get-started" className="lp-btn brand">Get started for free <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
-            <p className="fine">No payment or subscription.</p>
+            <p className="fine">No license key or payment required.</p>
             <ul>
               {[
-                "Python SDK under Apache License 2.0",
-                "MCP server under Apache License 2.0",
-                "Commercial and non-commercial SDK/MCP use",
-                "Local, non-production evaluation of the Collector and Dashboard",
-                "Documented integration examples",
-                "Source code and community contributions"
+                "Complete self-hosted Collector and Dashboard",
+                "Python SDK and MCP server/gateway",
+                "All core detection layers and runtime policies",
+                "Human approvals, audit log, API keys and alerts",
+                "Unlimited agents, users and revenue",
+                "Apache 2.0 for commercial and non-commercial use"
               ].map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
             </ul>
-            <p className="lp-note">Production use of the Collector, Dashboard and multi-tenant platform requires a commercial license.</p>
-            <p className="lp-note"><a href="https://github.com/cerbere-ag/cerbere-AG-v2/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 license</a> · <a href="https://github.com/cerbere-ag/cerbere-AG-v2/blob/main/LICENSE-COMMERCIAL.md" target="_blank" rel="noopener noreferrer">Commercial terms</a></p>
+            <p className="lp-note">Core security remains available without an Enterprise license key.</p>
+            <p className="lp-note"><a href="https://github.com/christopherdikesa/cerbere-AG/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 core license</a></p>
           </Rise>
 
           <Rise as="article" delay={100} className="lp-plan ent">
             <h3>Enterprise</h3>
-            <p>For organizations deploying the Cerbere platform in production.</p>
+            <p>For organizations that need company-level controls and support.</p>
             <div className="lp-price"><span className="n">Custom</span></div>
             <a href={CONTACT} className="lp-btn soft">PARLER AVEC L'ÉQUIPE <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
-            <p className="fine">Commercial license · Terms agreed with our team.</p>
+            <p className="fine">Team and Enterprise licensing.</p>
             <ul>
               {[
-                "Commercial license for the Collector and Dashboard",
-                "Production and self-hosted deployment rights",
-                "Licensing for multi-tenant platform features",
-                "Hosted or managed use of platform components; commercial product embedding",
-                "Deployment, support and service scope discussed with our team"
+                "Company SSO (OIDC)",
+                "Compliance report (PDF)",
+                "Enterprise Edition features with a signed license key",
+                "Support and contractual terms",
+                "Discuss your deployment and security requirements"
               ].map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
             </ul>
-            <p className="lp-note">Pricing and terms depend on the deployment and commercial use case.</p>
+            <p className="lp-note">Only currently available Enterprise Edition capabilities are listed.</p>
+            <p className="lp-note"><a href="https://github.com/christopherdikesa/cerbere-AG/blob/main/ee/LICENSE.md" target="_blank" rel="noopener noreferrer">Enterprise Edition terms</a> · <a href="https://github.com/christopherdikesa/cerbere-AG/blob/main/docs/LICENSING.md" target="_blank" rel="noopener noreferrer">Plans and licensing</a></p>
           </Rise>
         </div>
       </div>
