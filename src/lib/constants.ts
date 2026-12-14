@@ -1,5 +1,5 @@
 export const APP = "https://app.cerbereag.site";
-export const GITHUB = "https://github.com/chrismsmr-celcom/cerbere-AG";
+export const GITHUB = "https://github.com/cerbere-ag/cerbere-ag";
 export const DOCS = "/docs";
 
 export const MCP_INSTALL_CMD =
