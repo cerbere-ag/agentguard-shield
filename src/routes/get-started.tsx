@@ -48,7 +48,7 @@ function GetStarted() {
     <main className="min-h-screen bg-ink px-5 py-16 text-paper md:py-24">
       <div className="mx-auto max-w-xl">
         <a href="/" className="font-mono text-sm text-paper/60 transition hover:text-brand">← Cerbere AG</a>
-        <p className="mt-12 font-mono text-xs uppercase tracking-[0.2em] text-brand">Free · Source-available · Self-hosted</p>
+        <p className="mt-12 font-mono text-xs uppercase tracking-[0.2em] text-brand">Free SDK · Apache 2.0 · Self-hosted evaluation</p>
         <h1 className="mt-4 text-4xl leading-tight md:text-5xl">Get started with Cerbere AG.</h1>
         <p className="mt-5 text-base leading-7 text-paper/65">Tell us where you plan to use Cerbere. We'll direct you to the self-hosted setup information. No account, password or credit card required.</p>
         <form onSubmit={handleSubmit} className="mt-10 space-y-6">
