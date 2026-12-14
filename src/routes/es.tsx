@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const title = "Seguridad de agentes de IA y de su ejecución | Cerbere AG";
-const description = "Cerbere AG es una plataforma open source de seguridad en tiempo de ejecución y observabilidad para agentes de IA. El núcleo — SDK de Python, servidor/pasarela MCP, colector y panel — usa Apache 2.0 y es gratuito. Las funciones Enterprise Edition, como SSO corporativo e informes de cumplimiento, requieren una suscripción Team o Enterprise.";
+const description = "Cerbere AG es una plataforma de seguridad en tiempo de ejecución y observabilidad cuyo núcleo open source usa Apache 2.0. El núcleo — SDK de Python, servidor/pasarela MCP, colector y panel — usa Apache 2.0 y es gratuito. Las funciones Enterprise Edition, como SSO corporativo e informes de cumplimiento, requieren una suscripción Team o Enterprise.";
 
 export const Route = createFileRoute("/es")({
   head: () => ({
