@@ -19,7 +19,7 @@ export function Hero() {
           <a href="/docs" className="lp-btn soft sm" style={{ marginLeft: 12 }}>Read the docs</a>
         </div>
         <p className="lp-hint lp-up" style={{ "--d": "320ms" } as React.CSSProperties}>
-          Self-hosted · Source-available · $0 for permitted non-commercial use
+          Apache 2.0 SDK & MCP · Free to start · Commercial platform licensing
         </p>
       </div>
     </section>
