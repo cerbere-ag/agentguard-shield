@@ -22,7 +22,7 @@ const MENUS: MenuDef[] = [
       { icon: EyeOff, title: "Secret masking", desc: "Redact values before they spread.", href: "/blog/secret-masking-for-ai-agents" },
       { icon: ScrollText, title: "Audit evidence", desc: "Reconstruct every decision.", href: "/blog/ai-agent-audit-trail-evidence" },
     ],
-    footer: { text: "Self-hosted and open source.", cta: "See pricing", href: "#pricing" },
+    footer: { text: "Self-hosted and source-available.", cta: "See pricing", href: "#pricing" },
   },
   {
     id: "security",
@@ -40,8 +40,7 @@ const MENUS: MenuDef[] = [
     label: "GitHub",
     narrow: true,
     items: [
-      { icon: GithubLike, title: "Source code", desc: "Apache 2.0 core on GitHub.", href: GITHUB, external: true },
-      { icon: Package, title: "Python package", desc: "pip install cerbere-ag", href: "https://pypi.org/project/cerbere-ag/", external: true },
+      { icon: GithubLike, title: "Source code", desc: "Source-available code and license terms.", href: GITHUB, external: true },
       { icon: CircleAlert, title: "Report an issue", desc: "Bugs and feature requests.", href: `${GITHUB}/issues`, external: true },
     ],
   },
