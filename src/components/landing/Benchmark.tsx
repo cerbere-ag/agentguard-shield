@@ -49,7 +49,7 @@ export function Benchmark() {
           </div>
           <div className="lp-statement-cta">
             <a href="/blog/detecting-prompt-injection-in-production" className="lp-btn brand">Read the benchmark <ArrowRight size={16} className="arr" aria-hidden="true" /></a>
-            <a href="https://github.com/cerbere-ag/cerbere-ag" target="_blank" rel="noopener noreferrer" className="lp-btn soft"><Gauge size={16} aria-hidden="true" />View source</a>
+            <a href="https://github.com/cerbere-ag/cerbere-AG-v2" target="_blank" rel="noopener noreferrer" className="lp-btn soft"><Gauge size={16} aria-hidden="true" />View source</a>
           </div>
         </Rise>
       </div>
