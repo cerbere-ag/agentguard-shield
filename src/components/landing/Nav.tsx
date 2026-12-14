@@ -40,7 +40,7 @@ const MENUS: MenuDef[] = [
     label: "GitHub",
     narrow: true,
     items: [
-      { icon: GithubLike, title: "Source code", desc: "Apache 2.0 SDK and MCP; commercial platform terms.", href: GITHUB, external: true },
+      { icon: GithubLike, title: "Source code", desc: "Apache 2.0 core and Enterprise Edition terms.", href: GITHUB, external: true },
       { icon: CircleAlert, title: "Report an issue", desc: "Bugs and feature requests.", href: `${GITHUB}/issues`, external: true },
     ],
   },
