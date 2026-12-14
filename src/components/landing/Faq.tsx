@@ -2,12 +2,13 @@ import { useId, useState } from "react";
 import { Rise } from "./hooks";
 
 const FAQS = [
-  { q: "What is Cerbere, and what problem does it solve?", a: "Cerbere AG is an open-core runtime security and observability platform for AI agents. Its core — SDK, MCP server/gateway, Collector and Dashboard — is Apache 2.0; Enterprise Edition features are source-available under separate terms. It evaluates the actions an agent proposes — LLM calls and tool calls routed through the Python SDK, the MCP server/gateway or supported host integrations — applies your policy (allow, block or ask a human) and records the decision as audit evidence." },
-  { q: "What does the $0 Community offer include?", a: "Community includes the complete self-hosted Collector and Dashboard, all core detection layers, runtime policies, human approvals, audit log, API keys and alerts. The core is Apache 2.0, with no limits on agents, users or revenue. Enterprise subscriptions add features such as company SSO (OIDC), compliance reports and support." },
-  { q: "How does Cerbere track sensitive data across multiple AI agents?", a: "For instrumented paths, Cerbere can associate sensitive-data findings with observed tool interactions and use that context when evaluating later actions. Coverage depends on the integrations in use; uninstrumented activity is not automatically visible." },
+  { q: "What is Cerbere, and what problem does it solve?", a: "Cerbere AG is an open-core runtime security and observability platform for AI agents. Its Community core — Python SDK, MCP server and gateway, Collector and Dashboard — is Apache 2.0. It evaluates supported agent actions, applies runtime policy (allow, block or request human approval) and records security evidence." },
+  { q: "What does the $0 Community offer include?", a: "Community includes the complete self-hosted Collector and Dashboard, core detection layers, runtime policies, human approvals, audit log, API keys and alerts. The core is Apache 2.0, with no artificial limits on agents, users or revenue. Enterprise adds organization-wide governance, managed rollout, identity controls, dedicated support and compliance services." },
+  { q: "Which coding agents can I use with Cerbere?", a: "Cerbere has native hook integrations for Claude Code, Cursor and OpenAI Codex. Other MCP-compatible clients — including Gemini CLI, GitHub Copilot, OpenCode, Cline, Continue, Goose and OpenHands — can route supported tool calls through the Cerbere MCP gateway. The exact events covered depend on the agent and integration path." },
+  { q: "How does Cerbere enforce policies on agent actions?", a: "Cerbere evaluates actions that reach its configured integration points: native hooks, the MCP gateway or functions instrumented with the Python SDK. Depending on policy, it can allow, block or hold a supported action for human approval. Activity that bypasses those integration points is outside its visibility." },
   { q: "Can Cerbere prevent AI agents from leaking data outside our infrastructure?", a: "It can block outbound actions that pass through a configured integration when policy says so. It is not an operating-system sandbox: direct shell, filesystem or network activity that bypasses those integrations needs separate controls such as container isolation and egress rules." },
-  { q: "Does Cerbere send or store our data on external servers?", a: "The collector and dashboard can be self-hosted in infrastructure you control. If you enable optional model-assisted analysis, relevant content may be sent to the model provider you configure. The default runtime policy path does not require Cerbere-hosted processing." },
-  { q: "Which AI agents, frameworks, and protocols does Cerbere support?", a: "Documented integration paths include the Python SDK, MCP server/gateway, HTTPS API and examples for LangChain, CrewAI, OpenAI, DeepSeek and Anthropic. Host hooks such as Claude Code, Codex and Cursor may be experimental. Coverage depends on the integration configured; see the documentation for the current matrix." },
+  { q: "Does Cerbere send or store our data on external servers?", a: "The Collector and Dashboard can be self-hosted in infrastructure you control. If you enable optional model-assisted analysis, relevant content may be sent to the model provider you configure. The default runtime policy path does not require Cerbere-hosted processing." },
+  { q: "What does Enterprise add?", a: "Enterprise is designed for organizations managing agents across teams and devices. It adds centralized policy hierarchy, SSO and SCIM, per-policy approvals, session-level taint controls, SIEM telemetry routing, managed rollout, private deployment options, dedicated onboarding, policy tuning, priority support and agreed response SLAs. Contact the team to scope the deployment and service level." },
 ];
 
 export function Faq() {
@@ -38,7 +39,7 @@ export function Faq() {
         </div>
         <Rise delay={200}>
           <div style={{ marginTop: 32 }}>
-            <a href="mailto:christopher-ag@cerbereag.site" className="lp-btn dark sm">Contact us</a>
+            <a href="mailto:hello@cerbereag.site" className="lp-btn dark sm">Contact team</a>
           </div>
         </Rise>
       </div>
