@@ -32,13 +32,12 @@ function AgentLogo({ agent }: { agent: (typeof AGENTS)[number] }) {
 export function Logos() {
   return (
     <section id="agents" className="lp-logos" aria-label="AI agents">
-      <p className="lp-agent-heading">Work with the agents your team already uses</p>
+      <p className="lp-agent-heading">Work with the agents your team already uses.</p>
       <div className="lp-agent-grid">
         {AGENTS.map((agent) => <AgentLogo key={agent.name} agent={agent} />)}
         <div className="lp-agent lp-agent-more"><span aria-hidden="true">+</span><strong>And more</strong></div>
       </div>
       <div className="lp-agent-foot">
-        <strong>One security layer. Multiple ways to connect.</strong>
         <span>MCP · HTTP API · Python SDK</span>
       </div>
     </section>

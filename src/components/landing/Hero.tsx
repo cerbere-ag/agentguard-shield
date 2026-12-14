@@ -90,10 +90,10 @@ export function Hero() {
           <b>New</b>Our first public prompt-injection benchmark<ArrowRight size={14} aria-hidden="true" />
         </a>
         <h1 id="hero-title" className="lp-up" style={{ "--d": "80ms" } as React.CSSProperties}>
-          Work with the agents your team already uses.
+          The security layer between your AI agents and the real world.
         </h1>
         <p className="lp-hero-sub lp-up" style={{ "--d": "160ms" } as React.CSSProperties}>
-          Bring runtime security, policy enforcement and full visibility to the AI agents your team relies on.
+          Cerbere sits between your agents and the tools, systems, and services they interact with. It enforces runtime security policies, governs access, and gives your team an auditable view of agent activity.
         </p>
         <div className="lp-up" style={{ "--d": "240ms" } as React.CSSProperties}>
           <a href="/get-started" className="lp-start"><span>Get started free</span><i aria-hidden="true"><ArrowRight /></i></a>
