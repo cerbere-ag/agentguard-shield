@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Rise } from "./hooks";
 
-const CONTACT = "mailto:christopher-ag@cerbereag.site?subject=Cerbere%20AG%20Enterprise%20Licensing";
+const CONTACT = "mailto:contact@cerbereag.site?subject=Cerbere%20AG%20Enterprise%20Licensing";
 
 export function Pricing() {
   return (
