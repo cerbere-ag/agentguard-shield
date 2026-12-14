@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const title = "Sécurité des agents IA et de leur exécution | Cerbere AG";
-const description = "Cerbere AG est une plateforme open source de sécurité à l’exécution et d’observabilité pour agents IA. Le cœur — SDK Python, serveur/passerelle MCP, collecteur et tableau de bord — est sous Apache 2.0 et gratuit. Les fonctions Enterprise Edition, dont le SSO d’entreprise et les rapports de conformité, nécessitent un abonnement Team ou Enterprise.";
+const description = "Cerbere AG est une plateforme de sécurité à l’exécution et d’observabilité dont le cœur open source est sous Apache 2.0. Le cœur — SDK Python, serveur/passerelle MCP, collecteur et tableau de bord — est sous Apache 2.0 et gratuit. Les fonctions Enterprise Edition, dont le SSO d’entreprise et les rapports de conformité, nécessitent un abonnement Team ou Enterprise.";
 
 export const Route = createFileRoute("/fr")({
   head: () => ({
@@ -39,7 +39,7 @@ function FrenchPage() {
     <article className="wrap max-w-4xl py-16 md:py-24">
       <p className="font-mono text-xs uppercase tracking-widest text-amber">Sécurité des agents IA · Sécurité à l’exécution</p>
       <h1 className="mt-5 max-w-3xl text-4xl leading-tight md:text-6xl">Sécurisez les actions de vos agents IA, pendant leur exécution.</h1>
-      <p className="mt-7 max-w-3xl text-lg leading-8 text-paper/70">Cerbere AG est une plateforme open source de sécurité à l’exécution et d’observabilité pour les agents IA. Elle évalue les appels aux outils qui passent par des points d’intégration configurés, applique vos politiques et enregistre les décisions pour audit. Le cœur — SDK Python, serveur/passerelle MCP, collecteur et tableau de bord — est sous Apache 2.0 et gratuit. Les fonctions Enterprise Edition, dont le SSO d’entreprise et les rapports de conformité, nécessitent un abonnement Team ou Enterprise.</p>
+      <p className="mt-7 max-w-3xl text-lg leading-8 text-paper/70">Cerbere AG est une plateforme de sécurité à l’exécution et d’observabilité dont le cœur open source est sous Apache 2.0. Elle évalue les appels aux outils qui passent par des points d’intégration configurés, applique vos politiques et enregistre les décisions pour audit. Le cœur — SDK Python, serveur/passerelle MCP, collecteur et tableau de bord — est sous Apache 2.0 et gratuit. Les fonctions Enterprise Edition, dont le SSO d’entreprise et les rapports de conformité, nécessitent un abonnement Team ou Enterprise.</p>
       <div className="mt-8 flex flex-wrap gap-3"><a className="bg-brand px-5 py-3 font-mono text-sm text-ink" href="/docs">Lire la documentation</a><a className="border border-line-black px-5 py-3 font-mono text-sm" href="https://github.com/cerbere-ag/cerbere-AG-v2">Code source sur GitHub</a></div>
       <section className="mt-16 grid gap-8 md:grid-cols-2">
         <div><h2 className="text-2xl">Ce que Cerbere AG apporte</h2><ul className="mt-4 list-disc space-y-3 pl-5 text-paper/70"><li>Évaluation des appels LLM et outils instrumentés avant l’exécution.</li><li>Décisions de politique : autoriser, bloquer ou demander une approbation humaine, selon l’intégration.</li><li>Suivi du contexte des données sensibles sur les chemins instrumentés.</li><li>Traces, événements et éléments d’audit pour comprendre le comportement des agents.</li><li>Cœur complet sous Apache 2.0 : SDK, serveur MCP, collecteur et tableau de bord. SSO d’entreprise et rapports de conformité disponibles avec un abonnement Team ou Enterprise.</li></ul></div>
