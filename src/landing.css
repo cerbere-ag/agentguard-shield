@@ -512,3 +512,16 @@ a:hover .lp-art .a { transform: scale(1.04); }
 .lp-compare .lp-compare-dash svg { color: #b8b8bf; }
 .lp-compare tbody tr:last-child th, .lp-compare tbody tr:last-child td { border-bottom: 0; }
 .lp-compare tbody tr:hover { background: #fafafa; }
+
+/* Agent ecosystem logo wall */
+.lp-agent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; max-width: 1080px; margin: 0 auto; }
+.lp-agent { min-height: 76px; display: flex; align-items: center; justify-content: flex-start; gap: 11px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.lp-agent img { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.lp-agent > a { display: inline-flex; flex: none; }
+.lp-agent strong { color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.lp-agent-more { justify-content: center; border-style: dashed; background: transparent; }
+.lp-agent-more > span { font-size: 25px; line-height: 1; color: var(--muted); }
+.lp-agent-foot { display: grid; gap: 7px; margin: 24px auto 0; max-width: 680px; text-align: center; }
+.lp-agent-foot strong { color: var(--ink); font-size: 14px; }
+.lp-agent-foot span { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+@media (max-width: 640px) { .lp-agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .lp-agent { min-height: 66px; padding: 10px; gap: 8px; } .lp-agent img { width: 28px; height: 28px; } .lp-agent strong { font-size: 12px; } }
